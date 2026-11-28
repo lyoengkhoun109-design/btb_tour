@@ -58,7 +58,9 @@
 
                     <article class="tour-card" data-category="natural popular">
                         <div class="card-image">
-                            <img src="{{card_place.image.urls}}" alt="{{card_place.name}}">
+                            {% if card_place.image %}
+                                <img src="{{ card_place.image.url }}" alt="{{ card_place.name }}">
+                            {% endif %}
                             <span class="card-tag">{{card_place.destination}}</span>
                         </div>
                         <div class="card-content">
