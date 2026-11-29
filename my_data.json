@@ -10,7 +10,7 @@
   "model": "my_app.categoryplace",
   "pk": 2,
   "fields": {
-    "category_type": "Caf�"
+    "category_type": "Café"
   }
 },
 {
@@ -45,4 +45,67 @@
   "model": "my_app.card_place",
   "pk": 2,
   "fields": {
-    "image": 
+    "image": "images/សណងអគគbtb.jpg",
+    "name": "Battambang City",
+    "descriptions": "France building",
+    "destination": "Building",
+    "location": "Battambang City",
+    "kind": "City",
+    "rating": "Populer",
+    "categoryPlace": 4
+  }
+},
+{
+  "model": "my_app.card_place",
+  "pk": 3,
+  "fields": {
+    "image": "images/kamping-puoy.jpg",
+    "name": "Kamping Puoy",
+    "descriptions": "Kamping Puoy",
+    "destination": "Popular",
+    "location": "Kamping Puoy",
+    "kind": "Lake",
+    "rating": "Populer",
+    "categoryPlace": 1
+  }
+},
+{
+  "model": "my_app.card_food",
+  "pk": 2,
+  "fields": {
+    "name": "allfood",
+    "category": "bb",
+    "typefood": "",
+    "description": "allfoodcard",
+    "rating": "",
+    "price": "0.00",
+    "image": ""
+  }
+},
+{
+  "model": "my_app.card_food",
+  "pk": 3,
+  "fields": {
+    "name": "foodaaa",
+    "category": "bb",
+    "typefood": "",
+    "description": "bebe",
+    "rating": "",
+    "price": "0.05",
+    "image": ""
+  }
+},
+{
+  "model": "my_app.card_food",
+  "pk": 4,
+  "fields": {
+    "name": "noodle",
+    "category": "nnnn",
+    "typefood": "mii",
+    "description": "mmi yumy",
+    "rating": "labey",
+    "price": "0.70",
+    "image": ""
+  }
+}
+]
