@@ -1,0 +1,48 @@
+[
+{
+  "model": "my_app.categoryplace",
+  "pk": 1,
+  "fields": {
+    "category_type": "Natural"
+  }
+},
+{
+  "model": "my_app.categoryplace",
+  "pk": 2,
+  "fields": {
+    "category_type": "Café"
+  }
+},
+{
+  "model": "my_app.categoryplace",
+  "pk": 3,
+  "fields": {
+    "category_type": "Popular"
+  }
+},
+{
+  "model": "my_app.categoryplace",
+  "pk": 4,
+  "fields": {
+    "category_type": "Building"
+  }
+},
+{
+  "model": "my_app.card_place",
+  "pk": 1,
+  "fields": {
+    "image": "images/login_bg.jpg",
+    "name": "Phnom Sampaeu",
+    "descriptions": "Phnom Sampaeu",
+    "destination": "Popular",
+    "location": "Phone Sampaeu district",
+    "kind": "Mount",
+    "rating": "Populer",
+    "categoryPlace": 1
+  }
+},
+{
+  "model": "my_app.card_place",
+  "pk": 2,
+  "fields": {
+    "image": 
