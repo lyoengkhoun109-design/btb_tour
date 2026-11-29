@@ -44,29 +44,31 @@
             <button class="filter-btn" onclick="filterCards('traditional', this)">Traditional</button>
             <button class="filter-btn" onclick="filterCards('dessert', this)">Dessert</button>
         </div>
-
-        <!-- FOOD CARDS (បន្ថែម class="tour-card" និង data-category) -->
-        <div class="card tour-card" data-category="traditional" style="width: 18rem;">
-            <!-- ដាក់ Link រូបភាពពិតប្រាកដដែលមានកន្ទុយ .jpg ឬ .png -->
-            <img src="https://via.placeholder.com/300x200" class="card-img-top" alt="Khmer Food">
-            <div class="card-body">
-                <h4 class="card-title">Fish Amok</h4>
-                <p class="card-text">Traditional Cambodian steamed curry fish.</p>
-            </div>
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item">Battambang</li>
-                <li class="list-group-item">Price: $4.00</li>
-            </ul>
-            <div class="card-body flex-row gap-4">
-                <a href="#">View Details</a>
-            </div>
-        </div>
-
-        <p class="no-results" id="noResults" style="display: none;">No food found. Please try another search.</p>
-    </div>
-
-    <!-- JAVASCRIPT -->
-    <script>
+                    {% for card_food in card_foods %}
+<article class="tour-card" data-category="rice">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800" alt="Khmer Fried Rice">
+                    <span class="card-tag">{{card_food.category}}</span>
+                </div>
+                <div class="card-content">
+                    <h3>{{card_food.name}}</h3>
+                    <p class="description">{{card_food.description}}</p>
+                    <div class="card-info">
+                        <span><i class="fa-solid fa-location-dot"></i> Battambang</span>
+                        <span><i class="fa-solid fa-utensils"></i>{{card_food.typefood}}</span>
+                    </div>
+                    <div class="card-bottom">
+                        <span class="price">{{card_food.price}}</span>
+                        <span class="rating"><i class="fa-solid fa-star"></i> {{card_food.rating}}</span>
+                    </div>
+                    <details class="more-details">
+                        <summary>See More <i class="fa-solid fa-arrow-right"></i></summary>
+                        <p>A convenient and tasty rice dish that can be enjoyed for lunch or dinner.</p>
+                    </details>
+                </div>
+            </article>
+            {%endfor%}
+<script>
         let currentCategory = "all";
 
         function filterCards(category, button) {
