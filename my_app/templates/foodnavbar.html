@@ -44,6 +44,7 @@
             <button class="filter-btn" onclick="filterCards('traditional', this)">Traditional</button>
             <button class="filter-btn" onclick="filterCards('dessert', this)">Dessert</button>
         </div>
+       <div class="card-grid">
                     {% for card_food in card_foods %}
 <article class="tour-card" data-category="rice">
                 <div class="card-image">
@@ -67,7 +68,11 @@
                     </details>
                 </div>
             </article>
+
             {%endfor%}
+        </div>
+
+            
 <script>
         let currentCategory = "all";
 
