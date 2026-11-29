@@ -36,9 +36,6 @@ def home(request):
 def hotel(request):
     return render(request, 'hotelnavbar.html')
 
-def food(request):
-    return render(request, 'foodnavbar.html')
-
 def service(request):
     return render(request, 'servicenavbar.html')
 
