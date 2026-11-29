@@ -48,7 +48,7 @@
                 <button class="filter-btn" onclick="filterCards('popular', this)">Popular</button> {% endcomment %}
                 <button class="filter-btn active" onclick="filterCards('all', this)">All Places</button>
                 {% for categoryPlace in categoryPlaces %}
-                    <button class="filter-btn" onclick="filterCards('{{categoryPlace.category_type}}', this)">{{categoryPlace.category_type}}</button>
+                    <button class="filter-btn" onclick="filterCards('{{categoryPlace.pk}}', this)">{{categoryPlace.category_type}}</button>
                 {% endfor %}                       
             </div>
 
@@ -56,9 +56,11 @@
             <div class="card-grid">
                     {% for card_place in card_places %}
 
-                    <article class="tour-card" data-category="natural popular">
+                    <article class="tour-card" data-category="{{card_place.categoryPlace_id|default:''}}">
                         <div class="card-image">
-                            <img src="{{card_place.image.urls}}" alt="{{card_place.name}}">
+                            {% if card_place.image %}
+                                <img src="{{ card_place.image.url }}" alt="{{ card_place.name }}">
+                            {% endif %}
                             <span class="card-tag">{{card_place.destination}}</span>
                         </div>
                         <div class="card-content">
@@ -110,11 +112,11 @@
 
                 cards.forEach(card => {
                     const text = card.innerText.toLowerCase();
-                    const categories = card.dataset.category.split(" ");
+                    const cardCategory = card.dataset.category;
 
                     const matchesSearch = text.includes(searchValue);
                     const matchesCategory =
-                        currentCategory === "all" || categories.includes(currentCategory);
+                        currentCategory === "all" || cardCategory===currentCategory;
 
                     if (matchesSearch && matchesCategory) {
                         card.style.display = "block";
