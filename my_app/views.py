@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from .models import card_food, card_place, categoryPlace
+from .models import card_food, card_place, categoryPlace, card_service
 
 # Create your views here.
 
@@ -20,5 +20,11 @@ def food(request):
 def food_detail(request):
   return render(request, 'foodnavbar.html')
 
+def service(request):
+    card_services = card_service.objects.all()
 
+    context = {
+        'card_services': card_services
+    }
 
+    return render(request, 'servicenavbar.html', context)

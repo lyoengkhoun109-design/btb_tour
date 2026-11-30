@@ -5,5 +5,6 @@ urlpatterns = [
 
     path('place/', views.place),
     path('food/',views.food),
+    path('service/',views.service),
 
 ]

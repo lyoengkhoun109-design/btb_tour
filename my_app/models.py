@@ -32,3 +32,18 @@ class card_food(models.Model):
   def __str__(self):
     return self.name
 
+     
+class card_service(models.Model):
+    name = models.CharField(max_length=200,unique=True)
+    category= models.CharField(max_length=100, blank=True)
+    types=models.CharField(max_length=100,blank=True)
+    descriptionss = models.TextField(blank=True)
+    ratings = models.CharField(max_length=40,blank=True)
+    prices = models.DecimalField(max_digits=8, decimal_places=2, default=0)
+    image = models.ImageField(upload_to='images/', blank=True, null=True)
+  
+    def __str__(self):
+      return self.name
+  
+  
+

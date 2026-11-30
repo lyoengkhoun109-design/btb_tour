@@ -58,3 +58,5 @@ def place_detail(request):
     )
 def food_detail(request):
   return render(request, 'foodnavbar.html')
+def service_detail(request):
+  return render(request, 'servicenavbar.html')
