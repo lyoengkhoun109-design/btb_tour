@@ -22,9 +22,5 @@ def food_detail(request):
 
 def service(request):
     card_services = card_service.objects.all()
-
-    context = {
-        'card_services': card_services
-    }
-
+    context = { 'card_services': card_services }
     return render(request, 'servicenavbar.html', context)
