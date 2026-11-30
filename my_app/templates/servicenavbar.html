@@ -1,19 +1,33 @@
 {% extends 'home.html' %}
 {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTB Tour | Services</title>
+
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/foodandhotelnavbar.css' %}">        
+    <link rel="stylesheet" href="{% static 'css/foodandhotelnavbar.css' %}">    
+{% endblock extra_css %}
+    
+
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-{% endblock extra_css %}
+</head>
 
-{% block content %}
-    <!-- HERO -->
-    <section class="hero food-hero">
+<body>
+
+    <main>
+        
+        {% block content %}
+<!-- HERO -->
+    <section class="hero service-hero">
         <div class="hero-content">
-            <span>DISCOVER KHMER CUISINE</span>
-            <h1>Explore Cambodian Food</h1>
-            <p>Discover delicious traditional food and local tastes in Battambang.</p>
+            <span>TRAVEL WITH COMFORT</span>
+            <h1>Tourism Services</h1>
+            <p>Find useful travel services to make your Battambang journey easier and more enjoyable.</p>
         </div>
     </section>
 
@@ -21,30 +35,33 @@
     <section class="search-section">
         <div class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="searchInput" placeholder="Search food...">
+            <input type="text" id="searchInput" placeholder="Search services...">
             <button onclick="searchCards()">Search</button>
         </div>
     </section>
 
-    <!-- FOOD SECTION -->
-    <div class="main-container">
+    <!-- MAIN -->
+    <main class="main-container">
+
         <div class="section-heading">
             <div>
-                <span class="small-title">TASTE OF CAMBODIA</span>
-                <h2>Popular Khmer Food</h2>
-                <p>Enjoy traditional Cambodian dishes and local specialties.</p>
+                <span class="small-title">TRAVEL MADE EASY</span>
+                <h2>Our Tourism Services</h2>
+                <p>Discover helpful services for your trip around Battambang.</p>
             </div>
         </div>
 
         <!-- FILTER -->
         <div class="filter-buttons">
-            <button class="filter-btn active" onclick="filterCards('all', this)">All Food</button>
-            <button class="filter-btn" onclick="filterCards('noodle', this)">Noodles</button>
-            <button class="filter-btn" onclick="filterCards('rice', this)">Rice</button>
-            <button class="filter-btn" onclick="filterCards('traditional', this)">Traditional</button>
-            <button class="filter-btn" onclick="filterCards('dessert', this)">Dessert</button>
+            <button class="filter-btn active" onclick="filterCards('all', this)">All Services</button>
+            <button class="filter-btn" onclick="filterCards('transport', this)">Transport</button>
+            <button class="filter-btn" onclick="filterCards('guide', this)">Tour Guide</button>
+            <button class="filter-btn" onclick="filterCards('rental', this)">Rental</button>
+            <button class="filter-btn" onclick="filterCards('travel', this)">Travel Help</button>
         </div>
-       <div class="card-grid">
+
+        <!-- SERVICE CARDS -->
+        <div class="card-grid">
                     {% for card_service in card_services %}
 <article class="tour-card" data-category="rice">
                 <div class="card-image">
@@ -72,15 +89,21 @@
             {%endfor%}
         </div>
 
+        {% endblock content %}
             
-<script>
+    </main>
+    
+    <!-- SEARCH AND FILTER -->
+    <script>
         let currentCategory = "all";
 
         function filterCards(category, button) {
             currentCategory = category;
+
             document.querySelectorAll(".filter-btn").forEach(btn => {
                 btn.classList.remove("active");
             });
+
             button.classList.add("active");
             searchCards();
         }
@@ -92,10 +115,11 @@
 
             cards.forEach(card => {
                 const text = card.innerText.toLowerCase();
-                const category = card.dataset.category;
+                const categories = card.dataset.category.split(" ");
 
                 const matchesSearch = text.includes(searchValue);
-                const matchesCategory = currentCategory === "all" || category === currentCategory;
+                const matchesCategory =
+                    currentCategory === "all" || categories.includes(currentCategory);
 
                 if (matchesSearch && matchesCategory) {
                     card.style.display = "block";
@@ -111,4 +135,6 @@
 
         document.getElementById("searchInput").addEventListener("input", searchCards);
     </script>
-{% endblock content %}
+
+</body>
+</html>
