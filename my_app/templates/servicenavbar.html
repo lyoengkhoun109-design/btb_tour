@@ -55,6 +55,9 @@
             All Services
         </button>
 
+        
+    
+
         {% for category in service_categories %}
         <button class="filter-btn"
                 onclick="filterCards('{{ category|lower|escapejs }}', this)">
