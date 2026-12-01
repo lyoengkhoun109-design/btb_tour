@@ -1,12 +1,12 @@
 
 {% extends 'home.html' %}
 {% load static %}
-<<<<<<< HEAD
+
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/foodandhotelnavbar.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-=======
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -23,12 +23,12 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
         rel="stylesheet">
->>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 {% endblock extra_css %}
 
 
-<<<<<<< HEAD
+
 {% block content %}
 
     <!-- HERO -->
@@ -63,7 +63,7 @@
                 <span class="small-title">BATTAMBANG TOURISM SERVICES</span>
                 <h2>Popular Services</h2>
                 <p>Explore useful services for your trip in Battambang.</p>
-=======
+
     <main>
 
         {% block content %}
@@ -73,11 +73,11 @@
                 <span>TRAVEL WITH COMFORT</span>
                 <h1>Tourism Services</h1>
                 <p>Find useful travel services to make your Battambang journey easier and more enjoyable.</p>
->>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
+
             </div>
         </section>
 
-<<<<<<< HEAD
+
 
         <!-- CATEGORY FILTER -->
         <div class="filter-buttons">
@@ -97,7 +97,7 @@
             {% endfor %}
 
         </div>
-=======
+
         <!-- SEARCH -->
         <section class="search-section">
             <div class="search-box">
@@ -126,22 +126,22 @@
                 <button class="filter-btn" onclick="filterCards('rental', this)">Rental</button>
                 <button class="filter-btn" onclick="filterCards('travel', this)">Travel Help</button>
             </div>
->>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
+
 
 
         <!-- SERVICE CARDS -->
         <div class="card-grid">
-<<<<<<< HEAD
+
 
             {% for card_service in card_services %}
 
             <article class="tour-card"
                      data-category="{{ card_service.category|lower|default:'' }}">
 
-=======
+
             {% for card_service in card_services %}
             <article class="tour-card" data-category="rice">
->>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
+
                 <div class="card-image">
 
                     {% if card_service.image %}
@@ -164,7 +164,7 @@
 
 
                 <div class="card-content">
-<<<<<<< HEAD
+
 
                     <h3>{{ card_service.name }}</h3>
 
@@ -173,10 +173,10 @@
                     </p>
 
 
-=======
+
                     <h3>{{card_service.name}}</h3>
                     <p class="description">{{card_service.descriptionss}}</p>
->>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
+
                     <div class="card-info">
 
                         <span>
@@ -220,7 +220,6 @@
                 </div>
 
             </article>
-<<<<<<< HEAD
 
 
             {% empty %}
@@ -253,20 +252,18 @@
         function filterCards(category, button) {
 
             currentCategory = category.trim().toLowerCase();
-=======
             {%endfor%}
             </div>
 
             {% endblock content %}
 
         </main>
->>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
 
         <!-- SEARCH AND FILTER -->
         <script>
             let currentCategory = "all";
 
-<<<<<<< HEAD
+
             button.classList.add("active");
 
             searchCards();
@@ -334,7 +331,7 @@
     </script>
 
 {% endblock content %}
-=======
+
             function filterCards(category, button) {
                 currentCategory = category;
 
