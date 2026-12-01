@@ -1,14 +1,34 @@
 
 {% extends 'home.html' %}
 {% load static %}
+<<<<<<< HEAD
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/foodandhotelnavbar.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTB Tour | Services</title>
+
+
+    {% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/foodandhotelnavbar.css' %}">
+    {% endblock extra_css %}
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+>>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 {% endblock extra_css %}
 
 
+<<<<<<< HEAD
 {% block content %}
 
     <!-- HERO -->
@@ -43,9 +63,21 @@
                 <span class="small-title">BATTAMBANG TOURISM SERVICES</span>
                 <h2>Popular Services</h2>
                 <p>Explore useful services for your trip in Battambang.</p>
-            </div>
-        </div>
+=======
+    <main>
 
+        {% block content %}
+        <!-- HERO -->
+        <section class="hero service-hero">
+            <div class="hero-content">
+                <span>TRAVEL WITH COMFORT</span>
+                <h1>Tourism Services</h1>
+                <p>Find useful travel services to make your Battambang journey easier and more enjoyable.</p>
+>>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
+            </div>
+        </section>
+
+<<<<<<< HEAD
 
         <!-- CATEGORY FILTER -->
         <div class="filter-buttons">
@@ -65,16 +97,51 @@
             {% endfor %}
 
         </div>
+=======
+        <!-- SEARCH -->
+        <section class="search-section">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search services...">
+                <button onclick="searchCards()">Search</button>
+            </div>
+        </section>
+
+        <!-- MAIN -->
+        <main class="main-container">
+
+            <div class="section-heading">
+                <div>
+                    <span class="small-title">TRAVEL MADE EASY</span>
+                    <h2>Our Tourism Services</h2>
+                    <p>Discover helpful services for your trip around Battambang.</p>
+                </div>
+            </div>
+
+            <!-- FILTER -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterCards('all', this)">All Services</button>
+                <button class="filter-btn" onclick="filterCards('transport', this)">Transport</button>
+                <button class="filter-btn" onclick="filterCards('guide', this)">Tour Guide</button>
+                <button class="filter-btn" onclick="filterCards('rental', this)">Rental</button>
+                <button class="filter-btn" onclick="filterCards('travel', this)">Travel Help</button>
+            </div>
+>>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
 
 
         <!-- SERVICE CARDS -->
         <div class="card-grid">
+<<<<<<< HEAD
 
             {% for card_service in card_services %}
 
             <article class="tour-card"
                      data-category="{{ card_service.category|lower|default:'' }}">
 
+=======
+            {% for card_service in card_services %}
+            <article class="tour-card" data-category="rice">
+>>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
                 <div class="card-image">
 
                     {% if card_service.image %}
@@ -97,6 +164,7 @@
 
 
                 <div class="card-content">
+<<<<<<< HEAD
 
                     <h3>{{ card_service.name }}</h3>
 
@@ -105,6 +173,10 @@
                     </p>
 
 
+=======
+                    <h3>{{card_service.name}}</h3>
+                    <p class="description">{{card_service.descriptionss}}</p>
+>>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
                     <div class="card-info">
 
                         <span>
@@ -148,6 +220,7 @@
                 </div>
 
             </article>
+<<<<<<< HEAD
 
 
             {% empty %}
@@ -180,11 +253,20 @@
         function filterCards(category, button) {
 
             currentCategory = category.trim().toLowerCase();
+=======
+            {%endfor%}
+            </div>
 
-            document.querySelectorAll(".filter-btn").forEach(btn => {
-                btn.classList.remove("active");
-            });
+            {% endblock content %}
 
+        </main>
+>>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
+
+        <!-- SEARCH AND FILTER -->
+        <script>
+            let currentCategory = "all";
+
+<<<<<<< HEAD
             button.classList.add("active");
 
             searchCards();
@@ -252,3 +334,47 @@
     </script>
 
 {% endblock content %}
+=======
+            function filterCards(category, button) {
+                currentCategory = category;
+
+                document.querySelectorAll(".filter-btn").forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                button.classList.add("active");
+                searchCards();
+            }
+
+            function searchCards() {
+                const searchValue = document.getElementById("searchInput").value.toLowerCase();
+                const cards = document.querySelectorAll(".tour-card");
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const text = card.innerText.toLowerCase();
+                    const categories = card.dataset.category.split(" ");
+
+                    const matchesSearch = text.includes(searchValue);
+                    const matchesCategory =
+                        currentCategory === "all" || categories.includes(currentCategory);
+
+                    if (matchesSearch && matchesCategory) {
+                        card.style.display = "block";
+                        visibleCount++;
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+
+                document.getElementById("noResults").style.display =
+                    visibleCount === 0 ? "block" : "none";
+            }
+
+            document.getElementById("searchInput").addEventListener("input", searchCards);
+        </script>
+
+</body>
+
+</html>
+>>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a

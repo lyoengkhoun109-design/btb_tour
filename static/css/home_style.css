@@ -126,7 +126,26 @@ select::picker(select) {
     box-shadow: 0 5px 15px #0002;
     position-try-fallbacks: none;
     position-try-order: none;
-    
+    border-right: 5px solid #fffffff9;
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #2240c3  #fffffff9;
+ 
+}
+
+
+select::picker(select)::-webkit-scrollbar {
+    width: 20px;
+}
+
+select::picker(select)::-webkit-scrollbar-thumb {
+    background: #2240c3;
+    border-radius: 8px;
+}
+
+select::picker(select)::-webkit-scrollbar-track {
+    background: #f1f1f1;
 }
 
 option {
@@ -348,8 +367,36 @@ option::checkmark{
 #mini_card_switch p{
     padding: 20px;
     border-bottom: 1px solid rgb(203, 203, 203);
+    cursor: pointer;
+}
+#mini_card_switch p:hover{
+    color: #2240c3;
 }
 
+#mini_card_switch #dropdown ul {
+    list-style: none;
+    padding-left: 0;
+    background-color: #f4f4f4f4;
+    border-radius: 10px;
+    /* position: absolute; */
+    display: none;
+
+}
+#mini_card_switch p:hover #dropdown{
+    display: block;
+}
+
+#mini_card_switch ul li{
+    padding: 10px;
+    cursor: pointer;
+    width: 150px;
+    margin: 0 auto;
+}
+#mini_card_switch ul li:hover{
+    background-color: #00000009;
+    border-radius: 15px;
+
+}
 #all_region ul{
     padding-left: 0;
 }

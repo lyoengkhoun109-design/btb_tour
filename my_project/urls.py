@@ -35,7 +35,6 @@ urlpatterns = [
     path('hotel/detail/',views.hotel_detail,name='hotel_detail'),
     
     path('hotel/', views.hotel),
-    path('service/', views.service),
     path('battambang/', views.battambang),
     path('emergency/', views.emergency),
     path('language/', views.language),
