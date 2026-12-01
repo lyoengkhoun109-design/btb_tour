@@ -722,3 +722,37 @@ option::checkmark{
         margin: 40px auto;
     }
 }
+
+/* REGION CATEGORY FILTER */
+
+#all_region ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.region-btn {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.region-btn:hover {
+    color: #3159d9;
+}
+
+.region-btn.active {
+    color: #3159d9;
+    font-weight: 700;
+}
+
+/* CARD FILTER ANIMATION */
+
+.tour-card {
+    transition: 0.3s ease;
+}
+
+#noPlaceResults {
+    display: none;
+    text-align: center;
+    padding: 30px;
+}
