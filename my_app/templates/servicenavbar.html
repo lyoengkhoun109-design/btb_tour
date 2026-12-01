@@ -20,7 +20,21 @@
     </div>
 </section>
 
+    <!-- SEARCH -->
+    <section class="search-section">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
 
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search services...">
+
+            <button onclick="searchCards()">Search</button>
+        </div>
+    </section>
+
+
+    <!-- SERVICE CARDS -->
 <!-- MAIN -->
 <main class="main-container">
 
@@ -51,21 +65,6 @@
     </div>
 
 
-    <!-- SEARCH -->
-    <section class="search-section">
-        <div class="search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-
-            <input type="text"
-                   id="searchInput"
-                   placeholder="Search services...">
-
-            <button onclick="searchCards()">Search</button>
-        </div>
-    </section>
-
-
-    <!-- SERVICE CARDS -->
     <div class="card-grid">
 
         {% for card_service in card_services %}
