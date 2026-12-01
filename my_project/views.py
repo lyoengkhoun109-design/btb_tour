@@ -60,9 +60,3 @@ def food_detail(request):
   return render(request, 'foodnavbar.html')
 def service_detail(request):
   return render(request, 'servicenavbar.html')
-<<<<<<< HEAD
-def hotel_detail(request):
-  return render(request, 'hotelnavbar.html')
-=======
-
->>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a

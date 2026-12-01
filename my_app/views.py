@@ -24,7 +24,7 @@ def food_detail(request):
 
 def service(request):
     card_services = card_service.objects.all()
-<<<<<<< HEAD
+
 
     service_categories = (
         card_service.objects
@@ -54,7 +54,3 @@ def hotel(request):
 def hotel_detail(request):
   return render(request, 'hotelnavbar.html')
   
-=======
-    context = { 'card_services': card_services }
-    return render(request, 'servicenavbar.html', context)
->>>>>>> 4a17c9d1c583a157ba984f2978050ada0d93b17a
