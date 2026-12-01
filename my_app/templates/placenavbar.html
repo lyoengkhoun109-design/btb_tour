@@ -42,10 +42,6 @@
 
             <!-- FILTER -->
             <div class="filter-buttons">
-                {% comment %} 
-                <button class="filter-btn" onclick="filterCards('natural', this)">Natural</button>
-                <button class="filter-btn" onclick="filterCards('traditional', this)">Traditional</button>
-                <button class="filter-btn" onclick="filterCards('popular', this)">Popular</button> {% endcomment %}
                 <button class="filter-btn active" onclick="filterCards('all', this)">All Places</button>
                 {% for categoryPlace in categoryPlaces %}
                     <button class="filter-btn" onclick="filterCards('{{categoryPlace.pk}}', this)">{{categoryPlace.category_type}}</button>

@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 {% endblock extra_css %}
 
-
 {% block content %}
 
 <!-- HERO -->
@@ -20,21 +19,19 @@
     </div>
 </section>
 
-    <!-- SEARCH -->
-    <section class="search-section">
-        <div class="search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
+<!-- SEARCH -->
+<section class="search-section">
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
 
-            <input type="text"
-                   id="searchInput"
-                   placeholder="Search services...">
+        <input type="text"
+               id="searchInput"
+               placeholder="Search services...">
 
-            <button onclick="searchCards()">Search</button>
-        </div>
-    </section>
+        <button onclick="searchCards()">Search</button>
+    </div>
+</section>
 
-
-    <!-- SERVICE CARDS -->
 <!-- MAIN -->
 <main class="main-container">
 
@@ -46,7 +43,6 @@
         </div>
     </div>
 
-
     <!-- CATEGORY FILTER -->
     <div class="filter-buttons">
 
@@ -55,25 +51,22 @@
             All Services
         </button>
 
-        
-    
-
         {% for category in service_categories %}
         <button class="filter-btn"
-                onclick="filterCards('{{ category|lower|escapejs }}', this)">
-            {{ category }}
+                onclick="filterCards('{{ category.pk }}', this)">
+            {{ category.category_type }}
         </button>
         {% endfor %}
 
     </div>
 
-
+    <!-- SERVICE CARDS -->
     <div class="card-grid">
 
         {% for card_service in card_services %}
 
         <article class="tour-card"
-                 data-category="{{ card_service.category|lower|default:'' }}">
+                 data-category="{{ card_service.categoryService_id|default:'' }}">
 
             <div class="card-image">
 
@@ -90,7 +83,6 @@
                 </span>
 
             </div>
-
 
             <div class="card-content">
 
@@ -114,7 +106,6 @@
 
                 </div>
 
-
                 <div class="card-bottom">
 
                     <span class="price">
@@ -127,7 +118,6 @@
                     </span>
 
                 </div>
-
 
                 <details class="more-details">
                     <summary>
@@ -143,11 +133,12 @@
         </article>
 
         {% empty %}
-            <p>No service available yet.</p>
+
+        <p>No service available yet.</p>
+
         {% endfor %}
 
     </div>
-
 
     <!-- NO RESULTS -->
     <div id="noResults"
@@ -157,17 +148,15 @@
 
 </main>
 
-
 <!-- JAVASCRIPT -->
 <script>
 
 let currentCategory = "all";
 
-
 // FILTER CATEGORY
 function filterCards(category, button) {
 
-    currentCategory = category.trim().toLowerCase();
+    currentCategory = category.trim();
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
         btn.classList.remove("active");
@@ -177,7 +166,6 @@ function filterCards(category, button) {
 
     searchCards();
 }
-
 
 // SEARCH SERVICE
 function searchCards() {
@@ -194,15 +182,13 @@ function searchCards() {
 
         const text = card.innerText.toLowerCase();
 
-        const category = (card.dataset.category || "")
-            .trim()
-            .toLowerCase();
+        const cardCategory = card.dataset.category;
 
         const matchesSearch = text.includes(searchValue);
 
         const matchesCategory =
             currentCategory === "all" ||
-            category === currentCategory;
+            cardCategory === currentCategory;
 
         if (matchesSearch && matchesCategory) {
 
@@ -218,7 +204,6 @@ function searchCards() {
 
     });
 
-
     const noResults = document.getElementById("noResults");
 
     if (noResults) {
@@ -227,7 +212,6 @@ function searchCards() {
     }
 
 }
-
 
 // SEARCH WHILE TYPING
 document.getElementById("searchInput")
