@@ -1,0 +1,177 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/foodandhotelnavbar.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+{% endblock extra_css %}
+
+{% block content %}
+    <!-- HERO -->
+    <section class="hero hotel-hero">
+        <div class="hero-content">
+            <span>DISCOVER BATTAMBANG STAYS</span>
+            <h1>Explore Hotels in Battambang</h1>
+            <p>Find comfortable hotels, resorts, and guesthouses in Battambang.</p>
+        </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-section">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search hotel...">
+            <button onclick="searchCards()">Search</button>
+        </div>
+    </section>
+
+    <!-- HOTEL SECTION -->
+    <div class="main-container">
+        <div class="section-heading">
+            <div>
+                <span class="small-title">WHERE TO STAY</span>
+                <h2>Popular Hotels</h2>
+                <p>Browse selected hotels and accommodations for your trip.</p>
+            </div>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterCards('all', this)">
+                All Hotels
+            </button>
+            <button class="filter-btn" onclick="filterCards('hotel', this)">
+                Hotel
+            </button>
+            <button class="filter-btn" onclick="filterCards('resort', this)">
+                Resort
+            </button>
+            <button class="filter-btn" onclick="filterCards('guesthouse', this)">
+                Guesthouse
+            </button>
+            <button class="filter-btn" onclick="filterCards('boutique', this)">
+                Boutique
+            </button>
+        </div>
+
+        <div class="card-grid">
+            {% for card_hotel in card_hotels %}
+            <article class="tour-card"
+                     data-category="{{ card_hotel.category|lower|default:'' }}">
+
+                <div class="card-image">
+                    {% if card_hotel.image %}
+                        <img src="{{ card_hotel.image.url }}" alt="{{ card_hotel.name }}">
+                    {% else %}
+                        <img src="https://placehold.co/800x500?text=Hotel" alt="Hotel image">
+                    {% endif %}
+
+                    <span class="card-tag">
+                        {{ card_hotel.category }}
+                    </span>
+                </div>
+
+                <div class="card-content">
+                    <h3>{{ card_hotel.name }}</h3>
+
+                    <p class="description">
+                        {{ card_hotel.description }}
+                    </p>
+
+                    <div class="card-info">
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            {{ card_hotel.location|default:"Battambang" }}
+                        </span>
+
+                        {% if card_hotel.typehotel %}
+                        <span>
+                            <i class="fa-solid fa-bed"></i>
+                            {{ card_hotel.typehotel }}
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="card-bottom">
+                        <span class="price">
+                            {{ card_hotel.price }}
+                        </span>
+
+                        <span class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            {{ card_hotel.rating }}
+                        </span>
+                    </div>
+
+                    <details class="more-details">
+                        <summary>
+                            See More
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </summary>
+                        <p>{{ card_hotel.description }}</p>
+                    </details>
+                </div>
+
+            </article>
+            {% empty %}
+            <p>No hotel available yet.</p>
+            {% endfor %}
+        </div>
+
+        <div id="noResults" style="display:none; text-align:center; padding:30px;">
+            No hotel found in this category.
+        </div>
+    </div>
+
+    <script>
+        let currentCategory = "all";
+
+        // FILTER CATEGORY
+        function filterCards(category, button) {
+            currentCategory = category;
+
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            searchCards();
+        }
+
+        // SEARCH HOTEL
+        function searchCards() {
+            const searchValue = document
+                .getElementById("searchInput")
+                .value.toLowerCase();
+
+            const cards = document.querySelectorAll(".tour-card");
+
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                const category = (card.dataset.category || "").trim().toLowerCase();
+
+                const matchesSearch = text.includes(searchValue);
+                const matchesCategory =
+                    currentCategory === "all" ||
+                    category === currentCategory;
+
+                if (matchesSearch && matchesCategory) {
+                    card.style.display = "block";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+        // SEARCH WHILE TYPING
+        document.getElementById("searchInput")
+            .addEventListener("input", searchCards);
+    </script>
+{% endblock content %}

@@ -1,140 +1,254 @@
+
 {% extends 'home.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BTB Tour | Services</title>
-
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/foodandhotelnavbar.css' %}">    
-{% endblock extra_css %}
-    
-
+    <link rel="stylesheet" href="{% static 'css/foodandhotelnavbar.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
+{% endblock extra_css %}
 
-<body>
 
-    <main>
-        
-        {% block content %}
-<!-- HERO -->
-    <section class="hero service-hero">
+{% block content %}
+
+    <!-- HERO -->
+    <section class="hero food-hero">
         <div class="hero-content">
-            <span>TRAVEL WITH COMFORT</span>
-            <h1>Tourism Services</h1>
-            <p>Find useful travel services to make your Battambang journey easier and more enjoyable.</p>
+            <span>DISCOVER BATTAMBANG SERVICES</span>
+            <h1>Explore Our Services</h1>
+            <p>Discover useful tourism services and local experiences in Battambang.</p>
         </div>
     </section>
+
 
     <!-- SEARCH -->
     <section class="search-section">
         <div class="search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="searchInput" placeholder="Search services...">
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search services...">
+
             <button onclick="searchCards()">Search</button>
         </div>
     </section>
 
-    <!-- MAIN -->
-    <main class="main-container">
+
+    <!-- SERVICE SECTION -->
+    <div class="main-container">
 
         <div class="section-heading">
             <div>
-                <span class="small-title">TRAVEL MADE EASY</span>
-                <h2>Our Tourism Services</h2>
-                <p>Discover helpful services for your trip around Battambang.</p>
+                <span class="small-title">BATTAMBANG TOURISM SERVICES</span>
+                <h2>Popular Services</h2>
+                <p>Explore useful services for your trip in Battambang.</p>
             </div>
         </div>
 
-        <!-- FILTER -->
+
+        <!-- CATEGORY FILTER -->
         <div class="filter-buttons">
-            <button class="filter-btn active" onclick="filterCards('all', this)">All Services</button>
-            <button class="filter-btn" onclick="filterCards('transport', this)">Transport</button>
-            <button class="filter-btn" onclick="filterCards('guide', this)">Tour Guide</button>
-            <button class="filter-btn" onclick="filterCards('rental', this)">Rental</button>
-            <button class="filter-btn" onclick="filterCards('travel', this)">Travel Help</button>
+
+            <button class="filter-btn active"
+                    onclick="filterCards('all', this)">
+                All Services
+            </button>
+
+            {% for category in service_categories %}
+
+                <button class="filter-btn"
+                        onclick="filterCards('{{ category|escapejs }}', this)">
+                    {{ category }}
+                </button>
+
+            {% endfor %}
+
         </div>
+
 
         <!-- SERVICE CARDS -->
         <div class="card-grid">
-                    {% for card_service in card_services %}
-<article class="tour-card" data-category="rice">
+
+            {% for card_service in card_services %}
+
+            <article class="tour-card"
+                     data-category="{{ card_service.category|lower|default:'' }}">
+
                 <div class="card-image">
-                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800" alt="Khmer Fried Rice">
-                    <span class="card-tag">{{card_service.category}}</span>
+
+                    {% if card_service.image %}
+
+                        <img src="{{ card_service.image.url }}"
+                             alt="{{ card_service.name }}">
+
+                    {% else %}
+
+                        <img src="https://placehold.co/800x500?text=Service"
+                             alt="Service image">
+
+                    {% endif %}
+
+                    <span class="card-tag">
+                        {{ card_service.category }}
+                    </span>
+
                 </div>
+
+
                 <div class="card-content">
-                    <h3>{{card_service.name}}</h3>
-                    <p class="description">{{card_service.description}}</p>
+
+                    <h3>{{ card_service.name }}</h3>
+
+                    <p class="description">
+                        {{ card_service.descriptionss }}
+                    </p>
+
+
                     <div class="card-info">
-                        <span><i class="fa-solid fa-location-dot"></i> Battambang</span>
-                        <span><i class="fa-solid fa-utensils"></i>{{card_service.types}}</span>
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Battambang
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-concierge-bell"></i>
+                            {{ card_service.types }}
+                        </span>
+
                     </div>
+
+
                     <div class="card-bottom">
-                        <span class="price">{{card_service.prices}}</span>
-                        <span class="rating"><i class="fa-solid fa-star"></i> {{card_service.ratings}}</span>
+
+                        <span class="price">
+                            {{ card_service.prices }}
+                        </span>
+
+                        <span class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            {{ card_service.ratings }}
+                        </span>
+
                     </div>
+
+
                     <details class="more-details">
-                        <summary>See More <i class="fa-solid fa-arrow-right"></i></summary>
-                        <p>A convenient and tasty rice dish that can be enjoyed for lunch or dinner.</p>
+
+                        <summary>
+                            See More
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </summary>
+
+                        <p>{{ card_service.descriptionss }}</p>
+
                     </details>
+
                 </div>
+
             </article>
 
-            {%endfor%}
+
+            {% empty %}
+
+                <p>No service available yet.</p>
+
+            {% endfor %}
+
         </div>
 
-        {% endblock content %}
-            
-    </main>
-    
-    <!-- SEARCH AND FILTER -->
+
+        <!-- NO RESULTS -->
+        <div id="noResults"
+             style="display:none; text-align:center; padding:30px;">
+
+            No service found in this category.
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
     <script>
+
         let currentCategory = "all";
 
+
+        // FILTER CATEGORY
         function filterCards(category, button) {
-            currentCategory = category;
+
+            currentCategory = category.trim().toLowerCase();
 
             document.querySelectorAll(".filter-btn").forEach(btn => {
                 btn.classList.remove("active");
             });
 
             button.classList.add("active");
+
             searchCards();
         }
 
+
+        // SEARCH SERVICE
         function searchCards() {
-            const searchValue = document.getElementById("searchInput").value.toLowerCase();
+
+            const searchValue = document
+                .getElementById("searchInput")
+                .value.toLowerCase()
+                .trim();
+
             const cards = document.querySelectorAll(".tour-card");
+
             let visibleCount = 0;
 
+
             cards.forEach(card => {
+
                 const text = card.innerText.toLowerCase();
-                const categories = card.dataset.category.split(" ");
+
+                const category = (card.dataset.category || "")
+                    .trim()
+                    .toLowerCase();
 
                 const matchesSearch = text.includes(searchValue);
+
                 const matchesCategory =
-                    currentCategory === "all" || categories.includes(currentCategory);
+                    currentCategory === "all" ||
+                    category === currentCategory;
+
 
                 if (matchesSearch && matchesCategory) {
-                    card.style.display = "block";
+
+                    card.style.display = "";
                     visibleCount++;
+
                 } else {
+
                     card.style.display = "none";
+
                 }
+
             });
 
-            document.getElementById("noResults").style.display =
-                visibleCount === 0 ? "block" : "none";
+
+            const noResults = document.getElementById("noResults");
+
+            if (noResults) {
+
+                noResults.style.display =
+                    visibleCount === 0 ? "block" : "none";
+
+            }
+
         }
 
-        document.getElementById("searchInput").addEventListener("input", searchCards);
+
+        // SEARCH WHILE TYPING
+        document.getElementById("searchInput")
+            .addEventListener("input", searchCards);
+
     </script>
 
-</body>
-</html>
+{% endblock content %}
