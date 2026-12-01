@@ -48,7 +48,7 @@ def service(request):
 def hotel(request):
     selected_category = request.GET.get('category', 'all')
     card_hotels = card_hotel.objects.all()
-    context={'card_hotels' : card_hotel}
+    context={'card_hotels' : card_hotels}
     return render(request,'hotelnavbar.html',context)
 
 def hotel_detail(request):
