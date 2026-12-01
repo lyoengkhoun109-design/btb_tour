@@ -43,35 +43,20 @@
             onclick="filterCards('all', this)">
         All Food
     </button>
-
-    <button class="filter-btn"
-            onclick="filterCards('noodles', this)">
-        Noodles
-    </button>
-
-    <button class="filter-btn"
-            onclick="filterCards('rice', this)">
-        Rice
-    </button>
-
-    <button class="filter-btn"
-            onclick="filterCards('traditional', this)">
-        Traditional
-    </button>
-
-    <button class="filter-btn"
-            onclick="filterCards('dessert', this)">
-        Dessert
-    </button>
-
+    
+    {% for category in categoryFoods %}
+        <button class="filter-btn"
+                onclick="filterCards('{{ category.pk}}', this)">
+            {{ category.category_type }}
+        </button>
+    {% endfor %}
 </div>
 
 <div class="card-grid">
 
     {% for card_food in card_foods %}
 
-    <article class="tour-card"
-             data-category="{{ card_food.category|lower|default:'' }}">
+    <article class="tour-card" data-category="{{card_food.categoryFood_id|default:''}}">
 
         <div class="card-image">
 
@@ -184,13 +169,13 @@ function searchCards() {
 
         const text = card.innerText.toLowerCase();
 
-        const category = card.dataset.category.trim().toLowerCase();
+        const cardCategory = card.dataset.category;
 
         const matchesSearch = text.includes(searchValue);
 
         const matchesCategory =
             currentCategory === "all" ||
-            category === currentCategory;
+            cardCategory === currentCategory;
 
         if (matchesSearch && matchesCategory) {
 

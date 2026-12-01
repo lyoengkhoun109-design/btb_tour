@@ -40,24 +40,19 @@
             <button class="filter-btn active" onclick="filterCards('all', this)">
                 All Hotels
             </button>
-            <button class="filter-btn" onclick="filterCards('hotel', this)">
-                Hotel
-            </button>
-            <button class="filter-btn" onclick="filterCards('resort', this)">
-                Resort
-            </button>
-            <button class="filter-btn" onclick="filterCards('guesthouse', this)">
-                Guesthouse
-            </button>
-            <button class="filter-btn" onclick="filterCards('boutique', this)">
-                Boutique
-            </button>
+            
+            {% for category in categoryHotels %}
+                <button class="filter-btn"
+                        onclick="filterCards('{{ category.pk }}', this)">
+                    {{ category.category_type }}
+                </button>
+            {% endfor %}
+
         </div>
 
         <div class="card-grid">
             {% for card_hotel in card_hotels %}
-            <article class="tour-card"
-                     data-category="{{ card_hotel.category|lower|default:'' }}">
+            <article class="tour-card" data-category="{{card_hotel.categoryHotel_id|default:''}}">
 
                 <div class="card-image">
                     {% if card_hotel.image %}
@@ -151,12 +146,12 @@
 
             cards.forEach(card => {
                 const text = card.innerText.toLowerCase();
-                const category = (card.dataset.category || "").trim().toLowerCase();
+                const cardCategory = card.dataset.category;
 
                 const matchesSearch = text.includes(searchValue);
                 const matchesCategory =
                     currentCategory === "all" ||
-                    category === currentCategory;
+                    cardCategory === currentCategory;
 
                 if (matchesSearch && matchesCategory) {
                     card.style.display = "block";

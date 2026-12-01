@@ -10,7 +10,6 @@ body{
     flex-wrap: wrap;
 }
 
-
 .main-content{
     position: relative;
     
@@ -50,7 +49,7 @@ body{
 
 /* search bar */
 
-#search-btn{
+#Random-btn{
     display: flex;
     gap: 10px;
     align-items: center;
@@ -66,109 +65,91 @@ body{
     padding: 10px;
 }
 
-/* selection box */
-#select-container{
+/* Random box */
+#Random-container{
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    position: absolute;
+    right: 0;
+
+}
+#Random-container:hover{
+    transform: scale(1.05);
+    transition: 0.2s;
+
+}
+
+/* =================================
+   4. SEARCH SECTION
+================================= */
+
+.search-section {
+    display: flex;
+    justify-content: center;
+    margin-top: -48px;
+    position: relative;
+    z-index: 2;
+}
+
+.search-box {
+    width: 65%;
+    min-height: 85px;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 25px;
+}
+
+.search-box i {
+    color: #3157ce;
+    font-size: 20px;
+}
+
+.search-box input {
+    flex: 1;
     width: 100%;
-    
-}
-#location,
-#Num_day,
-#guest{
-    border-right: 2px solid gray;
-    border-radius: 0;
-    margin-right: 30px;
-}
-
-select,
-select::picker(select) {
-    appearance: base-select;
-    
-}
-
-select {
-    width: 200px;
-    padding: 12px;
-    font-size: 14pt;
-    text-align: center;
+    height: 100%;
     border: none;
     outline: none;
-    background-color: transparent;
+    font-size: 16px;
+    font-family: inherit;
+    background: transparent;
+}
+
+.search-box button {
+    background: #3157ce;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-family: inherit;
     cursor: pointer;
-    
+    transition: 0.3s;
 }
 
-select::picker-icon {
-    color: black;
-    transition: rotate 0.2s ease;
-    font-size: 1.2em;
-    transform-origin: center center;
-    width: 1.5rem;
-    height: 1.5rem;
+.search-box button:hover {
+    background: #203fa7;
+}
+#searchInput{
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-family: inherit;
+    background: transparent;
 }
 
-select::picker-icon{
-    content: url('../assets/down_arrow.svg');
-    
-}
-
-select:open::picker-icon {
-    rotate: 180deg;
-    
-}
-
-select::picker(select) {
-    position-area: block-end;
-    background: #fffffff9;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px #0002;
-    position-try-fallbacks: none;
-    position-try-order: none;
-    border-right: 5px solid #fffffff9;
-
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #2240c3  #fffffff9;
- 
-}
-
-
-select::picker(select)::-webkit-scrollbar {
-    width: 20px;
-}
-
-select::picker(select)::-webkit-scrollbar-thumb {
-    background: #2240c3;
-    border-radius: 8px;
-}
-
-select::picker(select)::-webkit-scrollbar-track {
-    background: #f1f1f1;
-}
-
-option {
-    padding: 10px;
-    border-radius: 8px;
-    margin: 5px;
-}
-
-::picker(select){
-    width: 300px;
-    height: 200px;
-}
-
-option:hover{
-    background-color: #ebe8e8;
-}
-
-option::checkmark{
-    order: 1;
-    margin-inline-start: auto;
-    content: "";
-}
 /* place card */
+.card-section-header{
+    position: relative;
+    display: flex;
+    margin-bottom: 20px;
+}
 
 .place_container {
     width: 90%;
@@ -346,7 +327,7 @@ option::checkmark{
 } */
 
 
-#mini_card_switch,
+#card_box,
 #mini_card_more{
     background-color: rgb(255, 255, 255);
     border-radius: 25px;
@@ -358,57 +339,11 @@ option::checkmark{
     height: 110px;
 }
 
-#mini_card_switch{
+#card_box{
     width: 280px;
     height: 230px;
     padding: 0 40px;
 
-}
-#mini_card_switch p{
-    padding: 20px;
-    border-bottom: 1px solid rgb(203, 203, 203);
-    cursor: pointer;
-}
-#mini_card_switch p:hover{
-    color: #2240c3;
-}
-
-#mini_card_switch #dropdown ul {
-    list-style: none;
-    padding-left: 0;
-    background-color: #f4f4f4f4;
-    border-radius: 10px;
-    /* position: absolute; */
-    display: none;
-
-}
-#mini_card_switch p:hover #dropdown{
-    display: block;
-}
-
-#mini_card_switch ul li{
-    padding: 10px;
-    cursor: pointer;
-    width: 150px;
-    margin: 0 auto;
-}
-#mini_card_switch ul li:hover{
-    background-color: #00000009;
-    border-radius: 15px;
-
-}
-#all_region ul{
-    padding-left: 0;
-}
-
-#all_region ul li{
-    list-style: none;
-    cursor: pointer;
-    padding: 10px;
-}
-#all_region ul li:hover{
-    background-color: #f4f4f4;
-    border-radius: 15px;
 }
 
 #more_info,
@@ -557,6 +492,75 @@ option::checkmark{
     border-radius: 10px;
     font-size: 20pt;
     color: black;
+}
+/*  Options */
+#card_box{
+    padding: 10px 20px;
+    align-items: center;
+    justify-content: center;
+}
+#all_region ul li{
+    margin: 5px auto;
+    cursor: pointer;
+    padding: 10px 10px;
+}
+#all_region ul li:hover{
+    background-color: #f4f4f4f4;
+    padding: 10px 10px;
+    border-radius: 10px;
+}
+
+.dropdown{
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 250px;
+    padding: 10px 0;
+    background-color: #f4f4f478;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 1.5px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(2px);
+    z-index: 10;
+    display: none;
+}
+.dropdown li{
+    width: 98%;
+    margin: 5px auto;
+}
+.dropdown li:hover{
+    color: #f4f4f4;
+    background-color: #0032d4;
+    padding: 10px 10px;
+    border-radius: 10px;
+
+}
+
+#things{
+    border-bottom: 1.5px solid #d0d5dd;
+    position: relative;
+}
+#things ul{
+    list-style: none;
+    /* position: absolute; */
+    padding: 0;
+    left: 0;
+    cursor: pointer;
+    margin: 0 0 10px;
+}
+#things ul li{
+    padding: 10px;
+}
+#things ul #title:hover{
+    border-radius: 10px;
+    padding: 10px;
+    background-color: #f4f4f4f4;
+}
+li:hover .dropdown{
+    /*for show the dropdown */
+    display: flex;
+}
+li{
+    transition: 0.3s;
 }
 
 
