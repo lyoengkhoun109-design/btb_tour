@@ -62,3 +62,4 @@ def service_detail(request):
   return render(request, 'servicenavbar.html')
 def hotel_detail(request):
   return render(request, 'hotelnavbar.html')
+
