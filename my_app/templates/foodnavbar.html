@@ -3,77 +3,157 @@
 {% load static %}
 
 {% block extra_css %}
+
 <link rel="stylesheet" href="{% static 'css/foodandhotelnavbar.css' %}">
+
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 {% endblock extra_css %}
+
 
 {% block content %}
 
-<!-- HERO -->
+<!-- =================================
+     HERO SECTION
+================================= -->
+
 <section class="hero food-hero">
+
     <div class="hero-content">
+
         <span>DISCOVER KHMER CUISINE</span>
+
         <h1>Explore Cambodian Food</h1>
-        <p>Discover delicious traditional food and local tastes in Battambang.</p>
+
+        <p>
+            Discover delicious traditional food and local tastes in Battambang.
+        </p>
+
     </div>
+
 </section>
 
-<!-- SEARCH -->
+
+<!-- =================================
+     SEARCH SECTION
+================================= -->
+
 <section class="search-section">
+
     <div class="search-box">
+
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="searchInput" placeholder="Search food...">
-        <button onclick="searchCards()">Search</button>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search food..."
+        >
+
+        <button type="button" onclick="searchCards()">
+            Search
+        </button>
+
     </div>
+
 </section>
 
-<!-- FOOD SECTION -->
+
+<!-- =================================
+     FOOD MAIN SECTION
+================================= -->
+
 <div class="main-container">
 
+
+    <!-- SECTION HEADING -->
+
     <div class="section-heading">
+
         <div>
-            <span class="small-title">TASTE OF CAMBODIA</span>
+
+            <span class="small-title">
+                TASTE OF CAMBODIA
+            </span>
+
             <h2>Popular Khmer Food</h2>
-            <p>Enjoy traditional Cambodian dishes and local specialties.</p>
+
+            <p>
+                Enjoy traditional Cambodian dishes and local specialties.
+            </p>
+
         </div>
+
     </div>
 
-    <!-- CATEGORY FILTER -->
+
+    <!-- =================================
+         CATEGORY FILTER
+    ================================== -->
+
     <div class="filter-buttons">
 
-        <button class="filter-btn active"
-                onclick="filterCards('all', this)">
-            All Food
+        <button
+            type="button"
+            class="filter-btn active"
+            onclick="filterCards('all', this)">
+
+            All Foods
+
         </button>
 
-        
-        {% for category in categoryFoods %}
-        <button class="filter-btn"
-                onclick="filterCards('{{ category.pk }}', this)">
-            {{ category.category_type }}
+
+        {% for categoryfood in categoryFoods %}
+
+        <button
+            type="button"
+            class="filter-btn"
+            onclick="filterCards('{{ categoryfood.pk }}', this)">
+
+            {{ categoryfood.category_type }}
+
         </button>
+
         {% endfor %}
 
     </div>
 
-    <!-- FOOD CARDS -->
+
+    <!-- =================================
+         FOOD CARDS
+    ================================== -->
+
     <div class="card-grid">
 
         {% for card_food in card_foods %}
 
-        <article class="tour-card"
-                 data-category="{{ card_food.categoryFood_id|default:'' }}">
+        <article
+            class="tour-card"
+            data-category="{{ card_food.categoryFood_id|default:'' }}"
+        >
+
+            <!-- FOOD IMAGE -->
 
             <div class="card-image">
 
                 {% if card_food.image %}
-                    <img src="{{ card_food.image.url }}"
-                         alt="{{ card_food.name }}">
+
+                    <img
+                        src="{{ card_food.image.url }}"
+                        alt="{{ card_food.name }}"
+                    >
+
                 {% else %}
-                    <img src="https://placehold.co/800x500?text=Food"
-                         alt="Food image">
+
+                    <img
+                        src="https://placehold.co/800x500?text=Food"
+                        alt="Food image"
+                    >
+
                 {% endif %}
+
 
                 <span class="card-tag">
                     {{ card_food.category }}
@@ -81,13 +161,20 @@
 
             </div>
 
+
+            <!-- FOOD CONTENT -->
+
             <div class="card-content">
 
                 <h3>{{ card_food.name }}</h3>
 
+
                 <p class="description">
                     {{ card_food.description }}
                 </p>
+
+
+                <!-- FOOD INFORMATION -->
 
                 <div class="card-info">
 
@@ -103,112 +190,168 @@
 
                 </div>
 
+
+                <!-- PRICE AND RATING -->
+
                 <div class="card-bottom">
 
                     <span class="price">
-                        {{ card_food.price }}
+                        ${{ card_food.price }}
                     </span>
 
                     <span class="rating">
+
                         <i class="fa-solid fa-star"></i>
+
                         {{ card_food.rating }}
+
                     </span>
 
                 </div>
 
+
+                <!-- SEE MORE -->
+
                 <details class="more-details">
+
                     <summary>
-                        See More
+
+                        <span>See More</span>
+
                         <i class="fa-solid fa-arrow-right"></i>
+
                     </summary>
 
-                    <p>{{ card_food.description }}</p>
+                    <p>
+                        {{ card_food.description }}
+                    </p>
+
                 </details>
 
             </div>
 
         </article>
 
+
         {% empty %}
 
-        <p>No food available yet.</p>
+        <p class="empty-message">
+            No food available yet.
+        </p>
 
         {% endfor %}
 
     </div>
 
-    <!-- NO RESULTS -->
-    <div id="noResults"
-         style="display:none; text-align:center; padding:30px;">
-        No food found in this category.
+
+    <!-- =================================
+         NO RESULTS
+    ================================== -->
+
+    <div id="noResults" style="display:none; text-align:center; padding:30px;">
+
+        <i class="fa-solid fa-utensils"></i>
+
+        <h3>No Food Found</h3>
+
+        <p>
+            No food matches your search or selected category.
+        </p>
+
     </div>
+
 
 </div>
 
-<!-- JAVASCRIPT -->
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
 <script>
 
-let currentCategory = "all";
+document.addEventListener("DOMContentLoaded", function () {
 
-// FILTER CATEGORY
-function filterCards(category, button) {
+    let currentCategory = "all";
 
-    currentCategory = category.trim();
 
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.remove("active");
-    });
+    // CATEGORY FILTER
 
-    button.classList.add("active");
+    window.filterCards = function (category, button) {
 
-    searchCards();
-}
+        currentCategory = String(category).trim();
 
-// SEARCH FOOD
-function searchCards() {
+        document.querySelectorAll(".filter-btn").forEach(btn => {
 
-    const searchValue = document
-        .getElementById("searchInput")
-        .value.toLowerCase()
-        .trim();
+            btn.classList.remove("active");
 
-    const cards = document.querySelectorAll(".tour-card");
+        });
 
-    let visibleCount = 0;
+        button.classList.add("active");
 
-    cards.forEach(card => {
+        searchCards();
 
-        const text = card.innerText.toLowerCase();
+    };
 
-        const cardCategory = card.dataset.category;
 
-        const matchesSearch = text.includes(searchValue);
+    // SEARCH FOOD
 
-        const matchesCategory =
-            currentCategory === "all" ||
-            cardCategory === currentCategory;
+    window.searchCards = function () {
 
-        if (matchesSearch && matchesCategory) {
+        const searchInput = document.getElementById("searchInput");
 
-            card.style.display = "block";
-            visibleCount++;
+        const searchValue = searchInput.value.toLowerCase().trim();
 
-        } else {
+        const cards = document.querySelectorAll(".tour-card");
 
-            card.style.display = "none";
+        let visibleCount = 0;
 
-        }
 
-    });
+        cards.forEach(card => {
 
-    document.getElementById("noResults").style.display =
-        visibleCount === 0 ? "block" : "none";
-}
+            const text = card.innerText.toLowerCase();
 
-// SEARCH WHILE TYPING
-document.getElementById("searchInput")
-    .addEventListener("input", searchCards);
+            const cardCategory = card.dataset.category || "";
+
+            const matchesSearch = text.includes(searchValue);
+
+            const matchesCategory =
+                currentCategory === "all" ||
+                cardCategory === currentCategory;
+
+
+            if (matchesSearch && matchesCategory) {
+
+                card.style.display = "";
+
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+
+        // NO RESULTS MESSAGE
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    };
+
+
+    // SEARCH WHILE TYPING
+
+    document.getElementById("searchInput")
+        .addEventListener("input", searchCards);
+
+
+});
 
 </script>
+
 
 {% endblock content %}
