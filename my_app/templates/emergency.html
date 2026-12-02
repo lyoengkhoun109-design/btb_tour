@@ -1,265 +1,145 @@
-
+{% extends 'home.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/emergen_style.css' %}?v=2">
+{% endblock extra_css %}
 
-    <title>BTB TOUR - Home</title>
+{% block content %}
 
-    <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E">
+<div class="emergency-page">
 
-    <!-- Icons -->
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+    <section class="emergency-hero">
+        <div class="hero-icon">
+            <i class="fas fa-triangle-exclamation"></i>
+        </div>
 
-    <!-- Google Font -->
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap">
+        <span class="hero-label">BTB TOUR • TRAVEL SAFETY</span>
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        <h1>Emergency Assistance</h1>
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
-        rel="stylesheet">
+        <p>
+            Your safety is our priority. Contact emergency services
+            immediately if you need urgent assistance in Battambang.
+        </p>
 
-    <!-- HOME CSS: Always Loaded -->
-    <link rel="stylesheet" href="{% static 'css/home_style.css' %}">
-    <link rel="stylesheet" href="{% static 'css/card.css' %}">
+        <div class="emergency-status">
+            <span class="status-dot"></span>
+            Emergency Services Available
+        </div>
+    </section>
 
-    <!-- PAGE-SPECIFIC CSS -->
-    {% block extra_css %}
-    {% endblock extra_css %}
+    <section class="emergency-section">
 
-</head>
-
-<body>
-
-    <!-- =================================
-         NAVBAR
-    ================================== -->
-
-    <div id="nav-container">
-        {% include 'components/navbar.html' %}
-    </div>
-
-
-    <!-- =================================
-         MAIN CONTENT
-    ================================== -->
-
-    <main>
-
-        {% block content %}
-
-        <!-- HOME BANNER -->
-
-        <div class="main-content">
-
-            <div id="banner">
-                {% include "components/banner.html" %}
+        <div class="section-heading">
+            <div>
+                <span class="section-label">IMPORTANT CONTACTS</span>
+                <h2>Emergency Hotline Numbers</h2>
+                <p>Choose a service below to make an emergency call.</p>
             </div>
+        </div>
+
+        <div class="emergency-grid">
+
+            <!-- POLICE -->
+            <article class="emergency-card police-card">
+
+                <div class="card-top">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <span class="service-tag">PUBLIC SAFETY</span>
+                </div>
+
+                <h3>Police</h3>
+                <p class="service-description">
+                    Contact the police for crime, theft or security emergencies.
+                </p>
+
+                <div class="contact-info">
+                    <span>Emergency Number</span>
+                    <strong>117</strong>
+                </div>
+
+                <a href="tel:117" class="call-button police-button">
+                    <i class="fas fa-phone"></i>
+                    Call Police
+                </a>
+
+            </article>
+
+            <!-- AMBULANCE -->
+            <article class="emergency-card ambulance-card">
+
+                <div class="card-top">
+                    <div class="service-icon">
+                        <i class="fas fa-truck-medical"></i>
+                    </div>
+                    <span class="service-tag">MEDICAL HELP</span>
+                </div>
+
+                <h3>Ambulance</h3>
+                <p class="service-description">
+                    Get emergency medical assistance for injuries or serious illness.
+                </p>
+
+                <div class="contact-info">
+                    <span>Emergency Number</span>
+                    <strong>119</strong>
+                </div>
+
+                <a href="tel:119" class="call-button ambulance-button">
+                    <i class="fas fa-phone"></i>
+                    Call Ambulance
+                </a>
+
+            </article>
+
+            <!-- FIRE -->
+            <article class="emergency-card fire-card">
+
+                <div class="card-top">
+                    <div class="service-icon">
+                        <i class="fas fa-fire-extinguisher"></i>
+                    </div>
+                    <span class="service-tag">FIRE & RESCUE</span>
+                </div>
+
+                <h3>Fire Department</h3>
+                <p class="service-description">
+                    Report fires and request emergency firefighting assistance.
+                </p>
+
+                <div class="contact-info">
+                    <span>Emergency Number</span>
+                    <strong>118</strong>
+                </div>
+
+                <a href="tel:118" class="call-button fire-button">
+                    <i class="fas fa-phone"></i>
+                    Call Fire Service
+                </a>
+
+            </article>
 
         </div>
 
-
-        <!-- =================================
-             PLACE CONTAINER
-        ================================== -->
-
-        <div class="place_container">
-
-            <!-- REGION SECTION -->
-
-            <div class="sec_card">
-
-                <div id="card_box">
-
-                    <div id="things">
-                        <ul>
-                            <li id="title">
-                                Regions
-
-                                <ul class="dropdown">
-                                    <li>Places</li>
-                                    <li>Hotels</li>
-                                    <li>Foods</li>
-                                </ul>
-
-                            </li>
-                        </ul>
-                    </div>
-
-
-                    <!-- REGION FILTER -->
-
-                    <div id="all_region">
-                        <ul>
-                            <li>Natural</li>
-                            <li>Traditional</li>
-                            <li>Popular</li>
-                        </ul>
-                    </div>
-
-                </div>
-
-
-                <!-- REGION DETAILS -->
-
-                <div id="mini_card_more">
-
-                    <div>Regions</div>
-
-                    <div id="detail_info">
-                        <span data-i18n="moreDetails">More Details</span>
-                        <i class="bx bx-chevron-right"></i>
-                    </div>
-
-                </div>
-
+        <div class="emergency-note">
+            <div class="note-icon">
+                <i class="fas fa-circle-info"></i>
             </div>
 
-
-            <!-- =================================
-                 RECOMMENDED SECTION
-            ================================== -->
-
-            <section class="card-section">
-
-                <div class="card-section-header">
-
-                    <h2>Recommended</h2>
-
-                    <div id="Random-container">
-
-                        <button id="Random-btn" type="button">
-
-                            <img
-                                width="30"
-                                height="30"
-                                src="https://img.icons8.com/pulsar-gradient/48/dice.png"
-                                alt="dice">
-
-                            <span data-i18n="Random">Random</span>
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- TOUR CARDS -->
-
-                <div class="card-grid">
-
-                    {% for card in cards %}
-
-                    <article class="tour-card">
-
-                        <div class="card-image">
-
-                            <img src="{{ card.image }}" alt="{{ card.name }}">
-
-                            <span class="card-tag">
-                                {{ card.category }}
-                            </span>
-
-                        </div>
-
-
-                        <div class="card-content">
-
-                            <h3>{{ card.name }}</h3>
-
-                            <p class="description">
-                                A comfortable hotel option offering rooms
-                                and facilities for travelers.
-                            </p>
-
-
-                            <div class="card-info">
-
-                                <span>
-                                    <i class="fa-solid fa-location-dot"></i>
-                                    {{ card.location }}
-                                </span>
-
-                            </div>
-
-
-                            <div class="card-bottom">
-
-                                <span class="price">
-                                    Price: Check availability
-                                </span>
-
-                                <span class="rating">
-                                    <i class="fa-solid fa-bed"></i>
-                                </span>
-
-                            </div>
-
-
-                            <details class="more-details">
-
-                                <summary>
-
-                                    <span>See More</span>
-
-                                    <i class="fa-solid fa-arrow-right"></i>
-
-                                </summary>
-
-                                <p>
-                                    Contact the property to confirm
-                                    prices and availability.
-                                </p>
-
-                            </details>
-
-                        </div>
-
-                    </article>
-
-                    {% empty %}
-
-                    <p>No recommended places available yet.</p>
-
-                    {% endfor %}
-
-                </div>
-
-            </section>
-
+            <div>
+                <h3>Important Safety Information</h3>
+                <p>
+                    Please provide your current location and clearly explain
+                    the emergency when contacting the relevant service.
+                    If possible, stay in a safe place while waiting for help.
+                </p>
+            </div>
         </div>
+    </section>
 
-        {% endblock content %}
+</div>
 
-    </main>
-
-
-    <!-- =================================
-         FOOTER
-    ================================== -->
-
-    {% include 'components/footer.html' %}
-
-
-    <!-- BOOTSTRAP JAVASCRIPT -->
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- PAGE-SPECIFIC JAVASCRIPT -->
-
-    {% block extra_js %}
-    {% endblock extra_js %}
-
-</body>
-
-</html>
+{% endblock content %}

@@ -34,6 +34,7 @@ urlpatterns = [
     #hotel Detail page
     path('hotel/detail/',views.hotel_detail,name='hotel_detail'),
     
+    
     path('hotel/', views.hotel),
     path('battambang/', views.battambang),
     path('emergency/', views.emergency),

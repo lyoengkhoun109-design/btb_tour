@@ -1,427 +1,314 @@
+/* =========================================
+   BTB TOUR - Emergency Assistance Page
+   ========================================= */
 
-/* =====================================
-   EMERGENCY PAGE - BTB TOUR
-===================================== */
+body {
+    background-color: #f8fafc;
+}
 
 .emergency-page {
-    width: 100%;
-    min-height: 100vh;
-    padding: 55px 7% 30px;
-    background: #f5f7fb;
-    font-family: 'Kantumruy Pro', sans-serif;
-    color: #202b3c;
+    --bg-page: #f8fafc;
+    --surface: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-subtle: #e2e8f0;
+
+    --police-primary: #1d4ed8;
+    --police-soft: #eff6ff;
+    --ambulance-primary: #dc2626;
+    --ambulance-soft: #fef2f2;
+    --fire-primary: #ea580c;
+    --fire-soft: #fff7ed;
+
+    font-family: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
 }
 
-/* =====================================
-   HERO SECTION
-===================================== */
+.emergency-page *,
+.emergency-page *::before,
+.emergency-page *::after {
+    box-sizing: border-box;
+}
 
-.emergency-hero {
-    position: relative;
-    overflow: hidden;
+/* Hero Banner */
+.emergency-page .emergency-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #7f1d1d 100%);
+    color: #ffffff;
     text-align: center;
-    padding: 65px 25px;
-    border-radius: 22px;
-    background: linear-gradient(135deg, #102b50, #1e4d7d);
-    color: white;
-    box-shadow: 0 12px 35px rgba(16, 43, 80, 0.15);
+    padding: 4.5rem 1.5rem 4rem;
 }
 
-.emergency-hero::before {
-    content: "";
-    position: absolute;
-    width: 280px;
-    height: 280px;
-    border: 45px solid rgba(255,255,255,0.05);
-    border-radius: 50%;
-    top: -150px;
-    right: -70px;
-}
-
-.emergency-hero::after {
-    content: "";
-    position: absolute;
-    width: 220px;
-    height: 220px;
-    border: 35px solid rgba(255,255,255,0.05);
-    border-radius: 50%;
-    bottom: -140px;
-    left: -50px;
-}
-
-.hero-icon {
-    width: 75px;
-    height: 75px;
-    margin: 0 auto 20px;
+.emergency-page .hero-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1.25rem;
+    border-radius: 18px;
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    color: #f87171;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 20px;
-    background: rgba(255,255,255,0.15);
-    color: #ffffff;
-    font-size: 32px;
+    font-size: 1.75rem;
 }
 
-.hero-label {
-    display: block;
-    color: #a9c8ed;
-    font-size: 12px;
+.emergency-page .hero-label {
+    display: inline-block;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
+    letter-spacing: 0.14em;
+    color: #fca5a5;
+    margin-bottom: 0.75rem;
 }
 
-.emergency-hero h1 {
-    font-size: clamp(30px, 4vw, 45px);
+.emergency-page .emergency-hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 800;
-    margin-bottom: 15px;
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
     color: #ffffff;
 }
 
-.emergency-hero p {
-    max-width: 650px;
-    margin: 0 auto 22px;
-    color: #d8e5f3;
-    font-size: 15px;
-    line-height: 1.8;
+.emergency-page .emergency-hero p {
+    max-width: 600px;
+    margin: 0 auto 1.75rem;
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    line-height: 1.6;
 }
 
-.emergency-status {
+.emergency-page .emergency-status {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 10px 18px;
-    border-radius: 30px;
-    background: rgba(255,255,255,0.12);
-    color: white;
-    font-size: 13px;
+    gap: 0.55rem;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #6ee7b7;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
 }
 
-.status-dot {
+.emergency-page .status-dot {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 10px #4ade80;
+    background-color: #10b981;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
 }
 
-/* =====================================
-   SECTION HEADING
-===================================== */
-
-.emergency-section {
-    padding: 55px 0 35px;
+/* Main Section */
+.emergency-page .emergency-section {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 1rem;
 }
 
-.section-heading {
-    margin-bottom: 28px;
+.emergency-page .section-heading {
+    margin-bottom: 2rem;
 }
 
-.section-label {
-    color: #3569b8;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
+.emergency-page .section-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #dc2626;
+    margin-bottom: 0.35rem;
 }
 
-.section-heading h2 {
-    font-size: 27px;
-    font-weight: 800;
-    margin: 8px 0;
-    color: #1e293b;
+.emergency-page .section-heading h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+    color: var(--text-main);
 }
 
-.section-heading p {
-    font-size: 14px;
-    color: #778397;
+.emergency-page .section-heading p {
+    margin: 0;
+    color: var(--text-muted);
 }
 
-/* =====================================
-   EMERGENCY CARDS
-===================================== */
-
-.emergency-grid {
+/* 3-Column Card Grid */
+.emergency-page .emergency-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+    gap: 1.5rem;
 }
 
-.emergency-card {
-    position: relative;
-    background: #ffffff;
-    padding: 30px;
-    border-radius: 18px;
-    border: 1px solid #e9edf4;
-    box-shadow: 0 5px 20px rgba(31, 48, 75, 0.05);
-    transition: all 0.3s ease;
+.emergency-page .emergency-card {
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.emergency-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(31, 48, 75, 0.12);
+.emergency-page .emergency-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
 }
 
-.card-top {
+.emergency-page .card-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 25px;
+    margin-bottom: 1.25rem;
 }
 
-.service-icon {
-    width: 65px;
-    height: 65px;
+.emergency-page .service-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 17px;
-    font-size: 27px;
+    font-size: 1.4rem;
 }
 
-.service-tag {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    padding: 7px 10px;
-    border-radius: 20px;
-}
-
-.emergency-card h3 {
-    font-size: 24px;
-    font-weight: 800;
-    margin-bottom: 10px;
-    color: #202b3c;
-}
-
-.service-description {
-    min-height: 60px;
-    font-size: 14px;
-    line-height: 1.8;
-    color: #7b8798;
-    margin-bottom: 25px;
-}
-
-/* CONTACT */
-
-.contact-info {
-    padding: 18px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.contact-info span {
-    font-size: 12px;
-    font-weight: 600;
-    color: #7b8798;
-}
-
-.contact-info strong {
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-/* CALL BUTTON */
-
-.call-button {
-    display: flex;
-    width: 100%;
-    min-height: 52px;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    border-radius: 12px;
-    text-decoration: none;
-    color: #ffffff !important;
-    font-size: 15px;
+.emergency-page .service-tag {
+    font-size: 0.72rem;
     font-weight: 700;
-    transition: all 0.25s ease;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
 }
 
-.call-button:hover {
-    filter: brightness(0.92);
-    transform: scale(1.02);
+/* Service Color Themes */
+.emergency-page .police-card { border-top: 4px solid var(--police-primary); }
+.emergency-page .police-card .service-icon,
+.emergency-page .police-card .service-tag {
+    background: var(--police-soft);
+    color: var(--police-primary);
 }
 
-.call-button i {
-    font-size: 17px;
+.emergency-page .ambulance-card { border-top: 4px solid var(--ambulance-primary); }
+.emergency-page .ambulance-card .service-icon,
+.emergency-page .ambulance-card .service-tag {
+    background: var(--ambulance-soft);
+    color: var(--ambulance-primary);
 }
 
-/* POLICE COLORS */
-
-.police-card {
-    border-top: 4px solid #3478df;
+.emergency-page .fire-card { border-top: 4px solid var(--fire-primary); }
+.emergency-page .fire-card .service-icon,
+.emergency-page .fire-card .service-tag {
+    background: var(--fire-soft);
+    color: var(--fire-primary);
 }
 
-.police-card .service-icon,
-.police-card .contact-info {
-    background: #edf4ff;
+.emergency-page .emergency-card h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+    color: var(--text-main);
 }
 
-.police-card .service-icon,
-.police-card .contact-info strong {
-    color: #3478df;
+.emergency-page .service-description {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin: 0 0 1.5rem;
+    flex-grow: 1;
 }
 
-.police-card .service-tag {
-    background: #edf4ff;
-    color: #3478df;
+.emergency-page .contact-info {
+    background: #f8fafc;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
 }
 
-.police-button {
-    background: #3478df;
+.emergency-page .contact-info span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
 }
 
-/* AMBULANCE COLORS */
-
-.ambulance-card {
-    border-top: 4px solid #13a66b;
+.emergency-page .contact-info strong {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--text-main);
 }
 
-.ambulance-card .service-icon,
-.ambulance-card .contact-info {
-    background: #e9f9f1;
+/* Call Buttons */
+.emergency-page .call-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.9rem 1.25rem;
+    border-radius: 12px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.98rem;
+    text-decoration: none;
+    transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
-.ambulance-card .service-icon,
-.ambulance-card .contact-info strong {
-    color: #13a66b;
+.emergency-page .call-button:hover {
+    opacity: 0.92;
+    color: #ffffff;
 }
 
-.ambulance-card .service-tag {
-    background: #e9f9f1;
-    color: #13a66b;
+.emergency-page .call-button:focus-visible {
+    outline: 3px solid rgba(15, 23, 42, 0.35);
+    outline-offset: 2px;
 }
 
-.ambulance-button {
-    background: #13a66b;
-}
+.emergency-page .police-button { background-color: var(--police-primary); }
+.emergency-page .ambulance-button { background-color: var(--ambulance-primary); }
+.emergency-page .fire-button { background-color: var(--fire-primary); }
 
-/* FIRE COLORS */
-
-.fire-card {
-    border-top: 4px solid #ef6347;
-}
-
-.fire-card .service-icon,
-.fire-card .contact-info {
-    background: #fff0ec;
-}
-
-.fire-card .service-icon,
-.fire-card .contact-info strong {
-    color: #ef6347;
-}
-
-.fire-card .service-tag {
-    background: #fff0ec;
-    color: #ef6347;
-}
-
-.fire-button {
-    background: #ef6347;
-}
-
-/* =====================================
-   SAFETY INFORMATION
-===================================== */
-
-.emergency-note {
+/* Important Safety Note */
+.emergency-page .emergency-note {
+    margin: 2rem 0 0;
+    padding: 1.35rem 1.5rem;
     display: flex;
     align-items: flex-start;
-    gap: 18px;
-    padding: 25px;
-    background: #fff8e8;
-    border: 1px solid #f5e4b9;
-    border-radius: 15px;
-    margin-top: 10px;
+    gap: 1rem;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 16px;
 }
 
-.note-icon {
-    width: 45px;
-    height: 45px;
-    min-width: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    background: #ffedbd;
-    color: #c58b1b;
-    font-size: 20px;
+.emergency-page .note-icon {
+    color: #d97706;
+    font-size: 1.4rem;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
 }
 
-.emergency-note h3 {
-    font-size: 17px;
-    margin-bottom: 7px;
-    color: #765318;
+.emergency-page .emergency-note h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #92400e;
 }
 
-.emergency-note p {
-    font-size: 13px;
-    line-height: 1.8;
-    color: #856d43;
+.emergency-page .emergency-note p {
+    margin: 0;
+    color: #78350f;
+    font-size: 0.95rem;
+    line-height: 1.55;
 }
 
-/* =====================================
-   FOOTER
-===================================== */
-
-.emergency-footer {
-    text-align: center;
-    padding: 35px 0 10px;
-    color: #929dad;
-    font-size: 13px;
-}
-
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
-
-@media (max-width: 1000px) {
-    .emergency-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 650px) {
-    .emergency-page {
-        padding: 25px 16px;
+@media (max-width: 640px) {
+    .emergency-page .emergency-hero {
+        padding: 3rem 1.25rem 2.75rem;
     }
 
-    .emergency-hero {
-        padding: 45px 20px;
-        border-radius: 16px;
-    }
-
-    .emergency-hero h1 {
-        font-size: 29px;
-    }
-
-    .emergency-section {
-        padding-top: 38px;
-    }
-
-    .section-heading h2 {
-        font-size: 22px;
-    }
-
-    .emergency-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .emergency-card {
-        padding: 25px;
-    }
-
-    .service-description {
-        min-height: auto;
-    }
-
-    .emergency-note {
-        padding: 18px;
+    .emergency-page .emergency-section {
+        padding: 2.25rem 1rem 0.5rem;
     }
 }
