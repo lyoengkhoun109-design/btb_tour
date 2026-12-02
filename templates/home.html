@@ -51,17 +51,6 @@
             </div>
 
         <!-- SEARCH -->
-        {% comment %} <section class="search-section">
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-
-                <input type="text"
-                    id="searchInput"
-                    placeholder="Search services...">
-
-                <button onclick="searchCards()">Search</button>
-            </div>
-        </section> {% endcomment %}
 
         </div>
 
@@ -71,25 +60,19 @@
             <div class="sec_card">
 
                 <div id="card_box">
-                    {% comment %} <select name="chose" id="dropdown">
-                        <option value="" selected disabled>Regions</option>
-                        <option value="Places">Places</option>
-                        <option value="Hotels">Hotels</option>
-                        <option value="Foods">Foods</option>
-                    </select> {% endcomment %}
                     <div id="things">
                         <ul>
-                            <li id="title">Regions
+                            <li id="title">
+                                <span id="title-text">Places</span>
                                 <ul class="dropdown">
-                                    <li>Places</li>
-                                    <li>Hotels</li>
-                                    <li>Foods</li>
+                                    <li id="places">Places</li>
+                                    <li id="hotels">Hotels</li>
+                                    <li id="foods">Foods</li>
                                 </ul>
                             </li>
                         </ul>
                     </div>
                     
-
                     <div id="all_region">
                         <ul>
                             <li>Natural</li>
@@ -100,7 +83,7 @@
                 </div>
 
                 <div id="mini_card_more">
-                    <div>Regions</div>
+                    <div id="title-text2">Places</div>
                     <div id="detail_info">
                         <span data-i18n="moreDetails">More Details</span>
                         <i class="bx bx-chevron-right"></i>
@@ -358,10 +341,9 @@
             {% endblock content %}
     </main>
 
-    {% comment %} footer {% endcomment %}
     {% include 'components/footer.html'%}
     <!-- JAVASCRIPT: LOAD ONLY ONCE -->
-
+<script src="{% static 'javascript/home_event.js' %}" defer></script>
 
 </body>
 
