@@ -51,13 +51,12 @@
             All Services
         </button>
 
-        {% for category in service_categories %}
+        {% for category in categoryServices %}
         <button class="filter-btn"
                 onclick="filterCards('{{ category.pk }}', this)">
             {{ category.category_type }}
         </button>
         {% endfor %}
-
     </div>
 
     <!-- SERVICE CARDS -->
@@ -156,7 +155,7 @@ let currentCategory = "all";
 // FILTER CATEGORY
 function filterCards(category, button) {
 
-    currentCategory = category.trim();
+    currentCategory = category.trim().toLowerCase();
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
         btn.classList.remove("active");
@@ -170,10 +169,7 @@ function filterCards(category, button) {
 // SEARCH SERVICE
 function searchCards() {
 
-    const searchInput = document.getElementById("searchInput");
-
-    const searchValue = searchInput.value.toLowerCase().trim();
-
+    const searchInput = document.getElementById("searchInput").value.toLowerCase();
     const cards = document.querySelectorAll(".tour-card");
 
     let visibleCount = 0;
@@ -184,7 +180,7 @@ function searchCards() {
 
         const cardCategory = card.dataset.category;
 
-        const matchesSearch = text.includes(searchValue);
+        const matchesSearch = text.includes(searchInput);
 
         const matchesCategory =
             currentCategory === "all" ||
@@ -192,7 +188,7 @@ function searchCards() {
 
         if (matchesSearch && matchesCategory) {
 
-            card.style.display = "";
+            card.style.display = "block";
 
             visibleCount++;
 

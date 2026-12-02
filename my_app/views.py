@@ -40,7 +40,6 @@ def service(request):
 
     context = {
         'card_services': card_services,
-        'service_categories': service_categories,
         'categoryServices': categoryServices,
     }
 
