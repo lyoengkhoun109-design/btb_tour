@@ -1,67 +1,427 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-body{
-    background: url(/images/emer_background.jpg);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    width:100%;
-    height: 100%;
-    backdrop-filter: blur(10px);
+
+/* =====================================
+   EMERGENCY PAGE - BTB TOUR
+===================================== */
+
+.emergency-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 55px 7% 30px;
+    background: #f5f7fb;
+    font-family: 'Kantumruy Pro', sans-serif;
+    color: #202b3c;
 }
 
-.container{
-    margin: 0 auto;
-    background-color: rgb(231, 231, 231);
-    width: 50%;
-    height: 100%;
-    align-items: center;
-    padding: 20px 45px;
-    box-shadow: 0 0 10px 1.5px rgba(0, 0, 0, 0.15);
-    border-radius:10px;
-}
+/* =====================================
+   HERO SECTION
+===================================== */
 
-#card{
-    margin-bottom: 20px ;
-    flex-wrap: wrap;
+.emergency-hero {
     position: relative;
-    width: auto;
-    height: 200px;
-    background-color: #f4f4f4;
-    border-radius: 10px;
-    padding: 17px 60px;
-
-}
-#card h1{
+    overflow: hidden;
     text-align: center;
-}
-#card h3{
-    position: absolute;
-    top: 70px;
-}
-
-#btnCall{
-    color: #ffff;
-    position: absolute;
-    width: 18%;
-    bottom: 20px;
-    right: 60px;
-    padding: 10px;
-    border-radius: 25px;
-    border: none;
-    outline: none;
-    background-color: rgb(1, 171, 1);
-    font-size: 14pt;
-}
-#btnCall i{
-    font-size: 20pt;
+    padding: 65px 25px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #102b50, #1e4d7d);
     color: white;
+    box-shadow: 0 12px 35px rgba(16, 43, 80, 0.15);
 }
 
-#btnCall:hover{
-    background-color: rgba(0, 128, 0, 0.889);
-    transform: scale(1.03);
+.emergency-hero::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 45px solid rgba(255,255,255,0.05);
+    border-radius: 50%;
+    top: -150px;
+    right: -70px;
+}
+
+.emergency-hero::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 35px solid rgba(255,255,255,0.05);
+    border-radius: 50%;
+    bottom: -140px;
+    left: -50px;
+}
+
+.hero-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+    color: #ffffff;
+    font-size: 32px;
+}
+
+.hero-label {
+    display: block;
+    color: #a9c8ed;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.emergency-hero h1 {
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.emergency-hero p {
+    max-width: 650px;
+    margin: 0 auto 22px;
+    color: #d8e5f3;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.emergency-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 10px #4ade80;
+}
+
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.emergency-section {
+    padding: 55px 0 35px;
+}
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-label {
+    color: #3569b8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    font-weight: 800;
+    margin: 8px 0;
+    color: #1e293b;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: #778397;
+}
+
+/* =====================================
+   EMERGENCY CARDS
+===================================== */
+
+.emergency-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.emergency-card {
+    position: relative;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #e9edf4;
+    box-shadow: 0 5px 20px rgba(31, 48, 75, 0.05);
+    transition: all 0.3s ease;
+}
+
+.emergency-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(31, 48, 75, 0.12);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.service-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    font-size: 27px;
+}
+
+.service-tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 7px 10px;
+    border-radius: 20px;
+}
+
+.emergency-card h3 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #202b3c;
+}
+
+.service-description {
+    min-height: 60px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #7b8798;
+    margin-bottom: 25px;
+}
+
+/* CONTACT */
+
+.contact-info {
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.contact-info span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #7b8798;
+}
+
+.contact-info strong {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* CALL BUTTON */
+
+.call-button {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #ffffff !important;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.call-button:hover {
+    filter: brightness(0.92);
+    transform: scale(1.02);
+}
+
+.call-button i {
+    font-size: 17px;
+}
+
+/* POLICE COLORS */
+
+.police-card {
+    border-top: 4px solid #3478df;
+}
+
+.police-card .service-icon,
+.police-card .contact-info {
+    background: #edf4ff;
+}
+
+.police-card .service-icon,
+.police-card .contact-info strong {
+    color: #3478df;
+}
+
+.police-card .service-tag {
+    background: #edf4ff;
+    color: #3478df;
+}
+
+.police-button {
+    background: #3478df;
+}
+
+/* AMBULANCE COLORS */
+
+.ambulance-card {
+    border-top: 4px solid #13a66b;
+}
+
+.ambulance-card .service-icon,
+.ambulance-card .contact-info {
+    background: #e9f9f1;
+}
+
+.ambulance-card .service-icon,
+.ambulance-card .contact-info strong {
+    color: #13a66b;
+}
+
+.ambulance-card .service-tag {
+    background: #e9f9f1;
+    color: #13a66b;
+}
+
+.ambulance-button {
+    background: #13a66b;
+}
+
+/* FIRE COLORS */
+
+.fire-card {
+    border-top: 4px solid #ef6347;
+}
+
+.fire-card .service-icon,
+.fire-card .contact-info {
+    background: #fff0ec;
+}
+
+.fire-card .service-icon,
+.fire-card .contact-info strong {
+    color: #ef6347;
+}
+
+.fire-card .service-tag {
+    background: #fff0ec;
+    color: #ef6347;
+}
+
+.fire-button {
+    background: #ef6347;
+}
+
+/* =====================================
+   SAFETY INFORMATION
+===================================== */
+
+.emergency-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 25px;
+    background: #fff8e8;
+    border: 1px solid #f5e4b9;
+    border-radius: 15px;
+    margin-top: 10px;
+}
+
+.note-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #ffedbd;
+    color: #c58b1b;
+    font-size: 20px;
+}
+
+.emergency-note h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+    color: #765318;
+}
+
+.emergency-note p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #856d43;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.emergency-footer {
+    text-align: center;
+    padding: 35px 0 10px;
+    color: #929dad;
+    font-size: 13px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+    .emergency-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .emergency-page {
+        padding: 25px 16px;
+    }
+
+    .emergency-hero {
+        padding: 45px 20px;
+        border-radius: 16px;
+    }
+
+    .emergency-hero h1 {
+        font-size: 29px;
+    }
+
+    .emergency-section {
+        padding-top: 38px;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .emergency-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .emergency-card {
+        padding: 25px;
+    }
+
+    .service-description {
+        min-height: auto;
+    }
+
+    .emergency-note {
+        padding: 18px;
+    }
 }

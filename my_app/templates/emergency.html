@@ -1,0 +1,265 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BTB TOUR - Home</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E">
+
+    <!-- Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- HOME CSS: Always Loaded -->
+    <link rel="stylesheet" href="{% static 'css/home_style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/card.css' %}">
+
+    <!-- PAGE-SPECIFIC CSS -->
+    {% block extra_css %}
+    {% endblock extra_css %}
+
+</head>
+
+<body>
+
+    <!-- =================================
+         NAVBAR
+    ================================== -->
+
+    <div id="nav-container">
+        {% include 'components/navbar.html' %}
+    </div>
+
+
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
+    <main>
+
+        {% block content %}
+
+        <!-- HOME BANNER -->
+
+        <div class="main-content">
+
+            <div id="banner">
+                {% include "components/banner.html" %}
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             PLACE CONTAINER
+        ================================== -->
+
+        <div class="place_container">
+
+            <!-- REGION SECTION -->
+
+            <div class="sec_card">
+
+                <div id="card_box">
+
+                    <div id="things">
+                        <ul>
+                            <li id="title">
+                                Regions
+
+                                <ul class="dropdown">
+                                    <li>Places</li>
+                                    <li>Hotels</li>
+                                    <li>Foods</li>
+                                </ul>
+
+                            </li>
+                        </ul>
+                    </div>
+
+
+                    <!-- REGION FILTER -->
+
+                    <div id="all_region">
+                        <ul>
+                            <li>Natural</li>
+                            <li>Traditional</li>
+                            <li>Popular</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+
+                <!-- REGION DETAILS -->
+
+                <div id="mini_card_more">
+
+                    <div>Regions</div>
+
+                    <div id="detail_info">
+                        <span data-i18n="moreDetails">More Details</span>
+                        <i class="bx bx-chevron-right"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 RECOMMENDED SECTION
+            ================================== -->
+
+            <section class="card-section">
+
+                <div class="card-section-header">
+
+                    <h2>Recommended</h2>
+
+                    <div id="Random-container">
+
+                        <button id="Random-btn" type="button">
+
+                            <img
+                                width="30"
+                                height="30"
+                                src="https://img.icons8.com/pulsar-gradient/48/dice.png"
+                                alt="dice">
+
+                            <span data-i18n="Random">Random</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOUR CARDS -->
+
+                <div class="card-grid">
+
+                    {% for card in cards %}
+
+                    <article class="tour-card">
+
+                        <div class="card-image">
+
+                            <img src="{{ card.image }}" alt="{{ card.name }}">
+
+                            <span class="card-tag">
+                                {{ card.category }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="card-content">
+
+                            <h3>{{ card.name }}</h3>
+
+                            <p class="description">
+                                A comfortable hotel option offering rooms
+                                and facilities for travelers.
+                            </p>
+
+
+                            <div class="card-info">
+
+                                <span>
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    {{ card.location }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="card-bottom">
+
+                                <span class="price">
+                                    Price: Check availability
+                                </span>
+
+                                <span class="rating">
+                                    <i class="fa-solid fa-bed"></i>
+                                </span>
+
+                            </div>
+
+
+                            <details class="more-details">
+
+                                <summary>
+
+                                    <span>See More</span>
+
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </summary>
+
+                                <p>
+                                    Contact the property to confirm
+                                    prices and availability.
+                                </p>
+
+                            </details>
+
+                        </div>
+
+                    </article>
+
+                    {% empty %}
+
+                    <p>No recommended places available yet.</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        </div>
+
+        {% endblock content %}
+
+    </main>
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    {% include 'components/footer.html' %}
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PAGE-SPECIFIC JAVASCRIPT -->
+
+    {% block extra_js %}
+    {% endblock extra_js %}
+
+</body>
+
+</html>

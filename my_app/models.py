@@ -31,7 +31,7 @@ class card_food(models.Model):
   typefood=models.CharField(max_length=100,blank=True)
   description = models.TextField(blank=True)
   rating = models.CharField(max_length=40,blank=True)
-  price = models.DecimalField(max_digits=8, decimal_places=2, default=0)
+  price = models.CharField(max_length=100 ,default=0)
   categoryFood=models.ForeignKey(to=categoryFood, on_delete=models.CASCADE, blank=True, null=True)
 
   def __str__(self):

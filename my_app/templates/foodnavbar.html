@@ -47,21 +47,7 @@
             All Food
         </button>
 
-        <button class="filter-btn"
-                onclick="filterCards('noodles', this)">
-            Noodles
-        </button>
-
-        <button class="filter-btn"
-                onclick="filterCards('rice', this)">
-            Rice
-        </button>
-
-        <button class="filter-btn"
-                onclick="filterCards('dessert', this)">
-            Dessert
-        </button>
-
+        
         {% for category in categoryFoods %}
         <button class="filter-btn"
                 onclick="filterCards('{{ category.pk }}', this)">
