@@ -16,14 +16,11 @@
         href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-        crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 
     {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/home_style.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/home_style.css' %}?v=5">
     <link rel="stylesheet" href="{% static 'css/card.css' %}">
     {% endblock extra_css %}
 
@@ -182,168 +179,13 @@
                     </div>
                 </div>
             </div>
+            <script src="{% static 'javascript/home_event.js' %}?v=2" defer></script>
 
-            <script>
-                document.addEventListener("DOMContentLoaded", function () {
-                    const randomBtn = document.getElementById("Random-btn");
-                    const overlay = document.getElementById("randomModalOverlay");
-                    const cardImage = document.getElementById("randomCardImage");
-                    const cardTag = document.getElementById("randomCardTag");
-                    const cardName = document.getElementById("randomCardName");
-                    const cardLocation = document.getElementById("randomCardLocation");
-                    const cardLocationText = document.getElementById("randomCardLocationText");
-                    const okBtn = document.getElementById("randomOkBtn");
-                    const cancelBtn = document.getElementById("randomCancelBtn");
-                    const againBtn = document.getElementById("randomAgainBtn");
-                    const closeIcon = document.getElementById("randomCloseIcon");
-
-                    if (!randomBtn || !overlay) return;
-
-                    let selectedCard = null;
-                    let lastIndex = -1;
-
-                    function getAvailableCards() {
-                        const allCards = Array.from(document.querySelectorAll(".card-grid .tour-card"));
-                        const visibleCards = allCards.filter(card => card.offsetParent !== null);
-                        return visibleCards.length > 0 ? visibleCards : allCards;
-                    }
-
-                    function pickRandomCard() {
-                        const available = getAvailableCards();
-                        if (available.length === 0) return null;
-
-                        let idx = Math.floor(Math.random() * available.length);
-                        if (available.length > 1 && idx === lastIndex) {
-                            idx = (idx + 1 + Math.floor(Math.random() * (available.length - 1))) % available.length;
-                        }
-                        lastIndex = idx;
-                        return available[idx];
-                    }
-
-                    function showCardInModal(card) {
-                        selectedCard = card;
-                        const modalBox = overlay.querySelector(".random-modal");
-
-                        if (!card) {
-                            cardImage.style.display = "none";
-                            cardTag.style.display = "none";
-                            cardName.textContent = "No places available";
-                            cardLocation.style.display = "none";
-                            okBtn.disabled = true;
-                            againBtn.disabled = true;
-                        } else {
-                            const imgEl = card.querySelector(".card-image img");
-                            const tagEl = card.querySelector(".card-tag");
-                            const nameEl = card.querySelector("h3");
-                            const locEl = card.querySelector(".card-info span");
-
-                            if (imgEl && imgEl.getAttribute("src")) {
-                                cardImage.src = imgEl.getAttribute("src");
-                                cardImage.alt = imgEl.getAttribute("alt") || "";
-                                cardImage.style.display = "block";
-                            } else {
-                                cardImage.style.display = "none";
-                            }
-
-                            if (tagEl && tagEl.textContent.trim()) {
-                                cardTag.textContent = tagEl.textContent.trim();
-                                cardTag.style.display = "inline-block";
-                            } else {
-                                cardTag.style.display = "none";
-                            }
-
-                            cardName.textContent = nameEl ? nameEl.textContent.trim() : "Selected Place";
-                            if (locEl && locEl.textContent.trim()) {
-                                cardLocationText.textContent = locEl.textContent.trim();
-                                cardLocation.style.display = "flex";
-                            } else {
-                                cardLocation.style.display = "none";
-                            }
-                            okBtn.disabled = false;
-                            againBtn.disabled = false;
-                        }
-
-                        modalBox.classList.remove("is-popping");
-                        void modalBox.offsetWidth;
-                        modalBox.classList.add("is-popping");
-
-                        overlay.classList.add("is-open");
-                        overlay.setAttribute("aria-hidden", "false");
-                    }
-
-                    function closeModal() {
-                        overlay.classList.remove("is-open");
-                        overlay.setAttribute("aria-hidden", "true");
-                    }
-
-                    function goToSelectedCard() {
-                        if (!selectedCard) {
-                            closeModal();
-                            return;
-                        }
-
-                        const targetUrl =
-                            selectedCard.dataset.url ||
-                            (selectedCard.querySelector("a.more-details") &&
-                                selectedCard.querySelector("a.more-details").getAttribute("href"));
-
-                        closeModal();
-
-                        if (targetUrl) {
-                            window.location.href = targetUrl;
-                            return;
-                        }
-
-                        document.querySelectorAll(".tour-card.random-card-highlight").forEach(el => {
-                            el.classList.remove("random-card-highlight");
-                        });
-
-                        selectedCard.scrollIntoView({ behavior: "smooth", block: "center" });
-                        selectedCard.classList.add("random-card-highlight");
-
-                        const details = selectedCard.querySelector("details.more-details");
-                        if (details) {
-                            details.open = true;
-                        }
-
-                        setTimeout(() => {
-                            if (selectedCard) {
-                                selectedCard.classList.remove("random-card-highlight");
-                            }
-                        }, 3000);
-                    }
-
-                    randomBtn.addEventListener("click", function () {
-                        showCardInModal(pickRandomCard());
-                    });
-
-                    againBtn.addEventListener("click", function () {
-                        showCardInModal(pickRandomCard());
-                    });
-
-                    cancelBtn.addEventListener("click", closeModal);
-                    closeIcon.addEventListener("click", closeModal);
-                    okBtn.addEventListener("click", goToSelectedCard);
-
-                    overlay.addEventListener("click", function (e) {
-                        if (e.target === overlay) {
-                            closeModal();
-                        }
-                    });
-
-                    document.addEventListener("keydown", function (e) {
-                        if (e.key === "Escape" && overlay.classList.contains("is-open")) {
-                            closeModal();
-                        }
-                    });
-                });
-            </script>
             {% endblock content %}
     </main>
 
     {% include 'components/footer.html'%}
     <!-- JAVASCRIPT: LOAD ONLY ONCE -->
-<script src="{% static 'javascript/home_event.js' %}" defer></script>
 
 </body>
 

@@ -1,3 +1,7 @@
+// =========================================================
+//                 Dropdown functionality
+// =========================================================
+
 const title = document.getElementById("title");
 const dropdown = title?.querySelector(".dropdown");
 const cardBox = document.getElementById("card_box");
@@ -20,4 +24,160 @@ const titleText = document.getElementById("title-text");
         dropdown.style.display = "none";
     });
 });
+// =========================================================
+//                  Random button functionality
+// =========================================================
+document.addEventListener("DOMContentLoaded", function () {
+    const randomBtn = document.getElementById("Random-btn");
+    const overlay = document.getElementById("randomModalOverlay");                    
+    const cardImage = document.getElementById("randomCardImage");                   
+    const cardTag = document.getElementById("randomCardTag");                    
+    const cardName = document.getElementById("randomCardName");
+    const cardLocation = document.getElementById("randomCardLocation");
+    const cardLocationText = document.getElementById("randomCardLocationText");
+    const okBtn = document.getElementById("randomOkBtn");
+    const cancelBtn = document.getElementById("randomCancelBtn");
+    const againBtn = document.getElementById("randomAgainBtn");
+    const closeIcon = document.getElementById("randomCloseIcon");
 
+    if (!randomBtn || !overlay) return;
+
+    let selectedCard = null;
+    let lastIndex = -1;
+
+    function getAvailableCards() {
+        const allCards = Array.from(document.querySelectorAll(".card-grid .tour-card"));
+        const visibleCards = allCards.filter(card => card.offsetParent !== null);
+        return visibleCards.length > 0 ? visibleCards : allCards;
+    }
+
+    function pickRandomCard() {
+        const available = getAvailableCards();
+        if (available.length === 0) return null;
+
+        let idx = Math.floor(Math.random() * available.length);
+        if (available.length > 1 && idx === lastIndex) {
+            idx = (idx + 1 + Math.floor(Math.random() * (available.length - 1))) % available.length;
+        }
+        lastIndex = idx;
+        return available[idx];
+    }
+
+    function showCardInModal(card) {
+        selectedCard = card;
+        const modalBox = overlay.querySelector(".random-modal");
+
+        if (!card) {
+            cardImage.style.display = "none";
+            cardTag.style.display = "none";
+            cardName.textContent = "No places available";
+            cardLocation.style.display = "none";
+            okBtn.disabled = true;
+            againBtn.disabled = true;
+        } else {
+            const imgEl = card.querySelector(".card-image img");
+            const tagEl = card.querySelector(".card-tag");
+            const nameEl = card.querySelector("h3");
+            const locEl = card.querySelector(".card-info span");
+
+            if (imgEl && imgEl.getAttribute("src")) {
+                cardImage.src = imgEl.getAttribute("src");
+                cardImage.alt = imgEl.getAttribute("alt") || "";
+                cardImage.style.display = "block";
+            } else {
+                cardImage.style.display = "none";
+            }
+
+            if (tagEl && tagEl.textContent.trim()) {
+                cardTag.textContent = tagEl.textContent.trim();
+                cardTag.style.display = "inline-block";
+            } else {
+                cardTag.style.display = "none";
+            }
+
+            cardName.textContent = nameEl ? nameEl.textContent.trim() : "Selected Place";
+            if (locEl && locEl.textContent.trim()) {
+                cardLocationText.textContent = locEl.textContent.trim();
+                cardLocation.style.display = "flex";
+            } else {
+                cardLocation.style.display = "none";
+            }
+            okBtn.disabled = false;
+            againBtn.disabled = false;
+        }
+
+        modalBox.classList.remove("is-popping");
+        void modalBox.offsetWidth;
+        modalBox.classList.add("is-popping");
+
+        overlay.classList.add("is-open");
+        overlay.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+        overlay.classList.remove("is-open");
+        overlay.setAttribute("aria-hidden", "true");
+    }
+
+    function goToSelectedCard() {
+        if (!selectedCard) {
+            closeModal();
+            return;
+        }
+
+        const targetUrl =
+            selectedCard.dataset.url ||
+            (selectedCard.querySelector("a.more-details") &&
+                selectedCard.querySelector("a.more-details").getAttribute("href"));
+
+        closeModal();
+
+        if (targetUrl) {
+            window.location.href = targetUrl;
+            return;
+        }
+
+        document.querySelectorAll(".tour-card.random-card-highlight").forEach(el => {
+            el.classList.remove("random-card-highlight");
+        });
+
+        selectedCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        selectedCard.classList.add("random-card-highlight");
+
+        const details = selectedCard.querySelector("details.more-details");
+        if (details) {
+            details.open = true;
+        }
+
+        setTimeout(() => {
+            if (selectedCard) {
+                selectedCard.classList.remove("random-card-highlight");
+            }
+        }, 3000);
+    }
+
+    randomBtn.addEventListener("click", function () {
+        showCardInModal(pickRandomCard());
+    });
+
+    againBtn.addEventListener("click", function () {
+        showCardInModal(pickRandomCard());
+    });
+
+    cancelBtn.addEventListener("click", closeModal);
+    closeIcon.addEventListener("click", closeModal);
+    okBtn.addEventListener("click", goToSelectedCard);
+
+    overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && overlay.classList.contains("is-open")) {
+            closeModal();
+        }
+    });
+});
+    
