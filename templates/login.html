@@ -20,7 +20,8 @@
     <div class="login_card">
             <img id="left_image" src="{% static 'images/btb_round.jpg' %}" alt="">
         
-        <form class="form-box">
+        <form id="loginForm" class="form-box" method="post">
+            {% csrf_token %}
             <div>
                 </div>
                 <h1>Login</h1>
@@ -30,7 +31,7 @@
 
                 </div>
                 <div id="password">
-                    <input id="input_pass" type="text" name="password" placeholder="Password" required>
+                    <input id="input_pass" type="password" name="password" placeholder="Password" required>
                     <i class='bx bx-lock'></i>
                 </div>
                 <div id="more">
@@ -44,7 +45,8 @@
                         <a href="#">Forget Password</a>
                     </div>
                 </div>
-                <button id="btnLogin" type="button">Login</button>
+                
+                <button id="btnLogin" type="submit">Login</button>
                 <div id="more_option">
                     <p>Connect with another account?</p>
                     <a href="#">Click here</a>
@@ -54,7 +56,7 @@
     </div>
 
 
-    <script src="/javascript/login_event.js"></script>
+    <script src="{% static 'javascript/Login.js' %}"></script>
 </body>
 
 </html>
