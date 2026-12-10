@@ -16,11 +16,12 @@ body{
 }
 #banner{
     width: 95%;
-    height: 400px;
+    height: 470px;
     position: relative;
     overflow: hidden;
     margin: 20px auto;
     border-radius: 30px;
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.1);
 }
 
 #banner .carousel,
@@ -29,8 +30,7 @@ body{
     height: 100%;
 }
 
-#banner .carousel-fade .carousel-item{
-    transform: none;
+#banner .carousel-item{
     transition: transform 0.8s ease-in-out;
 }
 
@@ -68,7 +68,7 @@ body{
     cursor: pointer;
     color: #f4f4f4;
     font-size: 13pt;
-    background-color: rgba(34, 64, 195, 0.9);
+    background-color: #3157ce;
     color: #f4f4f4;
     border-radius: 20px;
     padding: 10px;
@@ -477,7 +477,7 @@ body{
 }
 
 #detail_info{
-    background-color: rgba(34, 64, 195, 0.9);
+    background-color: #3157ce;
     width: 95%;
     padding: 10px;
     border-radius: 10px;
@@ -547,6 +547,7 @@ body{
 #things{
     border-bottom: 1.5px solid #d0d5dd;
     position: relative;
+
 }
 #things ul{
     list-style: none;
@@ -555,6 +556,7 @@ body{
     left: 0;
     cursor: pointer;
     margin: 0 0 10px;
+
 }
 #things ul li{
     padding: 10px;
@@ -564,15 +566,19 @@ body{
     padding: 10px;
     background-color: #f4f4f4f4;
 }
-li:hover .dropdown{
-    /*for show the dropdown */
+/* li:hover .dropdown{
+    for show the dropdown
     display: flex;
 }
 li{
     transition: 0.3s;
+} */
+
+svg{
+    position: absolute;
+    left:12.5rem;
+    color: gray;
 }
-
-
 /* =================================
    16. TABLET RESPONSIVE
 ================================= */
@@ -826,8 +832,8 @@ li{
 }
 
 .random-modal-header {
-    background: #88e0a3;
-    color: #0f172a;
+    background: #3157ce;
+    color: #ffffff;
     padding: 16px 22px;
     display: flex;
     align-items: center;

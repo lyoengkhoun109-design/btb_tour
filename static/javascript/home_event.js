@@ -4,26 +4,28 @@
 
 const title = document.getElementById("title");
 const dropdown = title?.querySelector(".dropdown");
-const cardBox = document.getElementById("card_box");
+const titleText = document.getElementById("title-text");
 const titleText2 = document.getElementById("title-text2");
 
-if(title && dropdown){
-    title.addEventListener("click", function() {
+if (title && dropdown) {
+    title.addEventListener("click", () => {
         const isOpen = getComputedStyle(dropdown).display !== "none";
         dropdown.style.display = isOpen ? "none" : "flex";
     });
-}
 
-const titleText = document.getElementById("title-text");
+    dropdown.querySelectorAll("li").forEach(option => {
+        option.addEventListener("click", event => {
+            event.stopPropagation();
 
-[places, hotels, foods].forEach(option => {
-    option.addEventListener("click", function (event) {
-        event.stopPropagation();
-        titleText.textContent = this.textContent.trim();
-        titleText2.textContent = this.textContent.trim();
-        dropdown.style.display = "none";
+            const selectedName = option.textContent.trim();
+
+            if (titleText) titleText.textContent = selectedName;
+            if (titleText2) titleText2.textContent = selectedName;
+
+            dropdown.style.display = "none";
+        });
     });
-});
+}
 // =========================================================
 //                  Random button functionality
 // =========================================================
