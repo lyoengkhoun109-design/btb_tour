@@ -6,6 +6,45 @@ const title = document.getElementById("title");
 const dropdown = title?.querySelector(".dropdown");
 const titleText = document.getElementById("title-text");
 const titleText2 = document.getElementById("title-text2");
+const choiceContainer = document.getElementById("type_thing");
+const choiceLists ={
+    'Places' : document.getElementById("placeChoices"),
+    'Hotels' : document.getElementById("hotelChoices"),
+    'Foods' : document.getElementById("foodChoices")
+}; 
+const moreDetails = document.getElementById("moreDetails");
+const DetialPage = {
+    'Places' : "/my_app/place/",
+    'Hotels' : "/my_app/hotel/",
+    'Foods' : "/my_app/food/"
+};
+
+const cardGroups = document.querySelectorAll("[data-card-group]");
+
+function showCardGroup(type) {
+    cardGroups.forEach(group => {
+        group.style.display =
+            group.dataset.cardGroup === type ? "grid" : "none";
+    });
+}
+
+
+Object.values(choiceLists).forEach(list=>{
+    if(list) list.style.display = "none";
+});
+
+if(choiceContainer) choiceContainer.style.display="block";
+
+const defaultList = choiceLists["Places"];
+if(defaultList) defaultList.style.display="block";
+
+const defaultPage = DetialPage["Places"];
+if (moreDetails && defaultPage) {
+    moreDetails.addEventListener("click", () => {
+        window.location.href = defaultPage;
+    });
+};
+showCardGroup("Places");
 
 if (title && dropdown) {
     title.addEventListener("click", () => {
@@ -19,13 +58,37 @@ if (title && dropdown) {
 
             const selectedName = option.textContent.trim();
 
+            showCardGroup(selectedName);
+
             if (titleText) titleText.textContent = selectedName;
             if (titleText2) titleText2.textContent = selectedName;
 
             dropdown.style.display = "none";
+
+            Object.values(choiceLists).forEach(list=>{
+                if(list) list.style.display = "none";
+            });
+
+            if (choiceContainer) choiceContainer.style.display = "block";
+            const selectedList = choiceLists[selectedName];
+            if (selectedList) selectedList.style.display = "block";
+            
+            if (moreDetails && titleText){
+                moreDetails.addEventListener("click", ()=>{
+
+                    const selectPage = DetialPage[titleText.textContent.trim()];
+                    if (selectPage) window.location.href = selectPage;
+                    
+                });
+            }
+
         });
+
     });
-}
+
+};
+
+
 // =========================================================
 //                  Random button functionality
 // =========================================================

@@ -345,12 +345,13 @@ body{
     box-shadow: 0 0 10px 1.5px rgba(0, 0, 0, 0.1);
 }
 #mini_card_more{
+    width: 280px;
     height: 110px;
 }
 
 #card_box{
     width: 280px;
-    height: 230px;
+    height: 220px;
     padding: 0 40px;
 
 }
@@ -476,7 +477,7 @@ body{
     position: relative;
 }
 
-#detail_info{
+#moreDetails{
     background-color: #3157ce;
     width: 95%;
     padding: 10px;
@@ -488,11 +489,11 @@ body{
     transition: 0.25s;
     color: #f4f4f4;
 }
-#detail_info:hover{
+#moreDetails:hover{
     transform: scale(1.02)
 }
 
-#detail_info i{
+#moreDetails i{
     background-color: #f4f4f4;
     padding: 10px;
     top: -2px;
@@ -508,12 +509,12 @@ body{
     align-items: center;
     justify-content: center;
 }
-#all_region ul li{
+#type_thing ul li{
     margin: 5px auto;
     cursor: pointer;
     padding: 10px 10px;
 }
-#all_region ul li:hover{
+#type_thing ul li:hover{
     background-color: #f4f4f4f4;
     padding: 10px 10px;
     border-radius: 10px;
@@ -755,7 +756,7 @@ svg{
 
 /* REGION CATEGORY FILTER */
 
-#all_region ul {
+#type_thing ul {
     list-style: none;
     padding: 0;
     margin: 0;

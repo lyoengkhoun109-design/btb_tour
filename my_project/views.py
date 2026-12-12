@@ -1,37 +1,14 @@
 from django.shortcuts import render
+from my_app.models import card_place, card_hotel, card_food
 
 # Create your views here.
 def home(request):
-    cards = [
-            {
-                "name": "Classy Hotel & Spa",
-                "location": "Battambang City",
-                "category": "Luxury",
-                "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800",
-            },
-            {
-                "name": "Hotel 2",
-                "location": "Battambang City",
-                "category": "Standard",
-                "image": "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800",
-            },
-            {
-                "name": "Hotel 3",
-                "location": "Battambang City",
-                "category": "Luxury",
-                "image": "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800",
-            },
-            {
-                "name": "Hotel 4",
-                "location": "Battambang City",
-                "category": "Standard",
-                "image": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800",
-            },
-        ]
-    return render(request, 'home.html', {'cards': cards})
-
-# def place(request):
-#     return render(request, 'placenavbar.html')
+    context = {
+       "card_places" : card_place.objects.all(),
+       "card_hotels" : card_hotel.objects.all(),
+       "card_foods" : card_food.objects.all(),
+    }
+    return render(request, 'home.html', context)
 
 def hotel(request):
     return render(request, 'hotelnavbar.html')
@@ -62,3 +39,5 @@ def service_detail(request):
   return render(request, 'servicenavbar.html')
 def hotel_detail(request):
   return render(request, 'hotelnavbar.html')
+
+
