@@ -66,12 +66,12 @@ body{
     outline: none;
     background-color: transparent;
     cursor: pointer;
-    color: #f4f4f4;
+    color: #000000;
     font-size: 13pt;
-    background-color: #3157ce;
-    color: #f4f4f4;
-    border-radius: 20px;
-    padding: 10px;
+    background-color: #487efb5a;
+    border-radius: 30px;
+    padding: 10px 17px;
+    border: 3px solid #004cff1b;
 }
 
 /* Random box */
@@ -539,8 +539,9 @@ body{
     z-index: 10;
     display: none;
 }
+
 .dropdown li{
-    width: 98%;
+    width: 100%;
     margin: 5px auto;
 }
 .dropdown li:hover{
@@ -956,7 +957,7 @@ svg{
 
 .random-btn-cancel:hover {
     background: #f1f5f9;
-    color: #0f172a;
+    color: #000000;
 }
 
 .random-btn-again {
@@ -983,6 +984,10 @@ svg{
     outline: 3px solid #3157ce;
     box-shadow: 0 0 0 8px rgba(49, 87, 206, 0.18), 0 16px 36px rgba(49, 87, 206, 0.22);
     transform: translateY(-6px);
+}
+#Random-container i{
+    color: rgb(0, 0, 0);
+    font-size: 20pt;
 }
 
 @media (max-width: 480px) {

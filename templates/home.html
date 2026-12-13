@@ -80,27 +80,23 @@
                     </div>
 
                     <div id="type_thing">
-                        <ul id="placeChoices">
-                            <div class="filter-buttons">
-                                {% for ChoicePlace in ChoicePlaces %}
-                                    <button class="filter-btn" onclick="filterCards('{{ChoicePlace.pk}}', this)">{{ChoicePlace.Name}}</button>
-                                {% endfor %}                       
-                            </div>
-                        </ul>
-                        <ul id="hotelChoices">
-                            <div class="filter-buttons">
-                                {% for ChoiceHotel in ChoiceHotels %}
-                                    <button class="filter-btn" onclick="filterCards('{{ChoiceHotel.pk}}', this)">{{ChoiceHotel.Name}}</button>
-                                {% endfor %}
-                            </div>
-                        </ul>
-                        <ul id="foodChoices">
-                            <div class="filter-buttons">
-                                {% for ChoiceFood in ChoiceFoods %}
-                                    <button class="filter-btn" onclick="filterCards('{{ChoiceFood.pk}}', this)">{{ChoiceFood.Name}}</button>
-                                {% endfor %}
-                            </div>
-                        </ul>
+                        <div class="filter-buttons" id="placeChoices">
+                            {% for ChoicePlace in ChoicePlaces %}
+                                <button class="filter-btn" onclick="filterCards('{{ChoicePlace.pk}}', this)">{{ChoicePlace.Name}}</button>
+                            {% endfor %}                       
+                        </div>
+
+                        <div class="filter-buttons" id="hotelChoices">
+                            {% for ChoiceHotel in ChoiceHotels %}
+                                <button class="filter-btn" onclick="filterCards('{{ChoiceHotel.pk}}', this)">{{ChoiceHotel.Name}}</button>
+                            {% endfor %}
+                        </div>
+                    
+                        <div class="filter-buttons" id="foodChoices">
+                            {% for ChoiceFood in ChoiceFoods %}
+                                <button class="filter-btn" onclick="filterCards('{{ChoiceFood.pk}}', this)">{{ChoiceFood.Name}}</button>
+                            {% endfor %}
+                        </div>
                     </div>
                 </div>
 
@@ -122,8 +118,7 @@
                     <h2>Recommended</h2>
                     <div id="Random-container">
                         <button id="Random-btn" type="button">
-                            <img width="30" height="30" src="https://img.icons8.com/pulsar-gradient/48/dice.png"
-                                alt="dice" />
+                            <img width="30" height="30" src="https://img.icons8.com/fluency-systems-regular/48/dice.png" alt="dice"/>
                             <span data-i18n="Random">Random</span>
                         </button>
                     </div>
