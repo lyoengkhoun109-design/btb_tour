@@ -102,12 +102,13 @@ a {
 }
 
 .food-hero {
-    background-image: url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1600");
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuRpAEB9B6qNt4ont5n_vz7pBR8NEKd9n68UKcKW3tPGf2Nq6MWLhdU_e0&s=10");
 }
 
 .hotel-hero {
-    background-image: url("https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600");
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStLo_f_UZrtvxMgTbS9v2sKpB9fN2r42vK9fYKMh2cEwVIIUGFxpCZvIU&s=10");
 }
+
 
 .hero-content {
     position: relative;
@@ -596,4 +597,96 @@ a {
         padding: 30px 15px;
     }
 }
+
+
+/* =================================
+   FULL WIDTH PLACES BANNER
+================================= */
+
+.hero.place-hero {
+    width: 100%;
+    min-height: 500px;
+    height: 500px;
+
+    margin: 20px 0 0;
+    padding: 60px 5%;
+
+    border-radius: 0;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+
+    display: flex;
+    align-items: center;
+}
+
+/* BANNER TEXT */
+
+.place-hero .hero-content {
+    max-width: 750px;
+}
+
+.place-hero .hero-content h1 {
+    font-size: 48px;
+}
+
+/* MOBILE */
+
+/* =================================
+   PLACES BANNER - ROUNDED RECTANGLE
+================================= */
+
+.hero.place-hero {
+    width: calc(100% - 60px);
+    height: 390px;
+    min-height: 390px;
+
+    margin: 22px auto 0;
+    padding: 50px 55px;
+
+    border-radius: 28px;
+
+    display: flex;
+    align-items: center;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+
+    overflow: hidden;
+}
+
+/* BANNER TEXT */
+
+.place-hero .hero-content h1 {
+    font-size: 44px;
+    margin: 12px 0;
+}
+
+.place-hero .hero-content p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .hero.place-hero {
+        width: calc(100% - 30px);
+        height: 300px;
+        min-height: 300px;
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    .place-hero .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .place-hero .hero-content p {
+        font-size: 14px;
+    }
+}
+
 

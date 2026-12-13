@@ -12,13 +12,21 @@
     <main>
         {% block content %}
         <!-- HERO -->
-        <section class="hero place-hero">
-            <div class="hero-content">
-                <span>EXPLORE BATTAMBANG</span>
-                <h1>Discover Beautiful Places</h1>
-                <p>Explore mountains, temples, caves, nature and cultural attractions in Battambang.</p>
-            </div>
-        </section>
+       <section class="hero place-hero"
+    style="background-image: url('{% static '/images/place/banner.png' %}');">
+
+    <div class="hero-content">
+        <span>EXPLORE BATTAMBANG</span>
+
+        <h1>Discover Beautiful Places</h1>
+
+        <p>
+            Explore mountains, temples, caves,
+            nature and cultural attractions in Battambang.
+        </p>
+    </div>
+
+</section>
 
         <!-- SEARCH -->
         <section class="search-section">
@@ -74,7 +82,7 @@
                             <a class="more-details" href="{% url 'place_detail' %}">
 
                                 <summary>
-                                    See More
+                                    location
                                     <i class="fa-solid fa-arrow-right"></i>
                                 </summary>
                             </a>
