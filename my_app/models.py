@@ -1,5 +1,19 @@
 from django.db import models
 
+
+class ChoicePlace(models.Model):
+    Name = models.CharField(max_length=150)
+    def __str__(self):
+        return self.Name
+class ChoiceHotel(models.Model):
+    Name = models.CharField(max_length=150)
+    def __str__(self):
+        return self.Name
+class ChoiceFood(models.Model):
+    Name = models.CharField(max_length=150)
+    def __str__(self):
+        return self.Name
+
 # Create your models here.
 class categoryPlace(models.Model):
    category_type = models.CharField(max_length=50)
@@ -12,8 +26,10 @@ class card_place(models.Model):
     descriptions = models.TextField(default='')
     destination = models.CharField(max_length=20)
     location = models.CharField(max_length=200)
+    choiceName= models.CharField(max_length=150, blank=True)
     kind = models.CharField(max_length=100)
     rating = models.CharField(max_length=40)
+    choicePlace = models.ForeignKey(to=ChoicePlace, on_delete=models.CASCADE, blank=True, null=True) 
     categoryPlace=models.ForeignKey(to=categoryPlace, on_delete=models.CASCADE, blank=True, null=True)
 
     def __str__(self):
@@ -32,6 +48,8 @@ class card_food(models.Model):
   description = models.TextField(blank=True)
   rating = models.CharField(max_length=40,blank=True)
   price = models.CharField(max_length=100 ,default=0)
+  choiceName= models.CharField(max_length=150, blank=True)
+  choiceFood = models.ForeignKey(to=ChoiceFood, on_delete=models.CASCADE, blank=True, null=True) 
   categoryFood=models.ForeignKey(to=categoryFood, on_delete=models.CASCADE, blank=True, null=True)
 
   def __str__(self):
@@ -67,9 +85,11 @@ class card_hotel(models.Model):
     category= models.CharField(max_length=100, blank=True)
     type=models.CharField(max_length=100,blank=True)
     description = models.TextField(blank=True)
+    choiceName= models.CharField(max_length=150, blank=True)
     rating = models.CharField(max_length=40,blank=True)
     price = models.DecimalField(max_digits=8, decimal_places=2, default=0)
     categoryHotel=models.ForeignKey(to=categoryHotel, on_delete=models.CASCADE, blank=True, null=True)
+    choiceHotel = models.ForeignKey(to=ChoiceHotel, on_delete=models.CASCADE, blank=True, null=True) 
   
     def __str__(self):
       return self.name

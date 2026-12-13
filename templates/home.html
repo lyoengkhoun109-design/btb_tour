@@ -81,18 +81,25 @@
 
                     <div id="type_thing">
                         <ul id="placeChoices">
-                            <li>Natural</li>
-                            <li>Traditional</li>
-                            <li>Trending</li>
+                            <div class="filter-buttons">
+                                {% for ChoicePlace in ChoicePlaces %}
+                                    <button class="filter-btn" onclick="filterCards('{{ChoicePlace.pk}}', this)">{{ChoicePlace.Name}}</button>
+                                {% endfor %}                       
+                            </div>
                         </ul>
                         <ul id="hotelChoices">
-                            <li>Luxury</li>
-                            <li>Resort</li>
-                            <li>Standard</li>
+                            <div class="filter-buttons">
+                                {% for ChoiceHotel in ChoiceHotels %}
+                                    <button class="filter-btn" onclick="filterCards('{{ChoiceHotel.pk}}', this)">{{ChoiceHotel.Name}}</button>
+                                {% endfor %}
+                            </div>
                         </ul>
                         <ul id="foodChoices">
-                            <li>Traditional</li>
-                            <li>Trending</li>
+                            <div class="filter-buttons">
+                                {% for ChoiceFood in ChoiceFoods %}
+                                    <button class="filter-btn" onclick="filterCards('{{ChoiceFood.pk}}', this)">{{ChoiceFood.Name}}</button>
+                                {% endfor %}
+                            </div>
                         </ul>
                     </div>
                 </div>
@@ -126,7 +133,7 @@
                     <div class="card-grid" data-card-group="Places">
                     {% for card_place in card_places %}
 
-                    <article class="tour-card" data-category="{{card_place.categoryPlace_id|default:''}}">
+                    <article class="tour-card" data-category="{{card_place.choicePlace_id|default:''}}">
                         <div class="card-image">
                             {% if card_place.image %}
                             <img src="{{ card_place.image.url }}" alt="{{ card_place.name }}">
@@ -155,7 +162,7 @@
                 <!-- HOTEL CARDS -->
                 <div class="card-grid" data-card-group="Hotels">
                 {% for card_hotel in card_hotels %}
-                <article class="tour-card" data-category="{{ card_hotel.categoryHotel_id|default:'' }}">
+                <article class="tour-card" data-category="{{ card_hotel.choiceHotel_id|default:'' }}">
                     
                     <div class="card-image">
                         
@@ -213,7 +220,7 @@
                 ================================== -->
                 <div class="card-grid" data-card-group="Foods">
                 {% for card_food in card_foods %}
-                <article class="tour-card" data-category="{{ card_food.categoryFood_id|default:'' }}">
+                <article class="tour-card" data-category="{{ card_food.choiceFood_id|default:'' }}">
                     <!-- FOOD IMAGE -->
                     <div class="card-image">
                         {% if card_food.image %}

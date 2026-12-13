@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from my_app.models import card_place, card_hotel, card_food
+from my_app.models import card_place, card_hotel, card_food, ChoicePlace, ChoiceHotel, ChoiceFood
 
 # Create your views here.
 def home(request):
@@ -7,6 +7,9 @@ def home(request):
        "card_places" : card_place.objects.all(),
        "card_hotels" : card_hotel.objects.all(),
        "card_foods" : card_food.objects.all(),
+       "ChoicePlaces" : ChoicePlace.objects.all(),
+       "ChoiceHotels" : ChoiceHotel.objects.all(),
+       "ChoiceFoods" : ChoiceFood.objects.all(),
     }
     return render(request, 'home.html', context)
 
@@ -39,5 +42,4 @@ def service_detail(request):
   return render(request, 'servicenavbar.html')
 def hotel_detail(request):
   return render(request, 'hotelnavbar.html')
-
 

@@ -87,6 +87,54 @@ if (title && dropdown) {
     });
 
 };
+// ==========================================================
+//                     Choice Filter 
+// ==========================================================
+let currentCategory = "all";
+
+function filterCards(category, button) {
+    currentCategory = category;
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    searchCards();
+}
+
+function searchCards() {
+    const searchInput = document.getElementById("searchInput");
+    const searchValue = searchInput ? searchInput.value.toLowerCase() : "";
+    const cards = document.querySelectorAll(".tour-card");
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const cardCategory = card.dataset.category;
+
+        const matchesSearch = text.includes(searchValue);
+        const matchesCategory =
+            currentCategory === "all" || cardCategory===currentCategory;
+
+        if (matchesSearch && matchesCategory) {
+            card.style.display = "block";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    const noResults = document.getElementById("noResults");
+    if (noResults) {
+        noResults.style.display = visibleCount === 0 ? "block" : "none";
+    }
+}
+
+const searchInput = document.getElementById("searchInput");
+if (searchInput) {
+    searchInput.addEventListener("input", searchCards);
+}
 
 
 // =========================================================

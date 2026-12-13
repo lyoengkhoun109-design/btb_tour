@@ -509,12 +509,18 @@ body{
     align-items: center;
     justify-content: center;
 }
-#type_thing ul li{
+
+.filter-buttons button{
+    justify-content: center;
+    width: 240px;
     margin: 5px auto;
     cursor: pointer;
     padding: 10px 10px;
+    border: none;
+    background: transparent;
+    display: flex;
 }
-#type_thing ul li:hover{
+.filter-buttons button:hover{
     background-color: #f4f4f4f4;
     padding: 10px 10px;
     border-radius: 10px;
