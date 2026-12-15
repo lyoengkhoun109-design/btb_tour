@@ -31,15 +31,15 @@ def language(request):
 def login(request):
     return render(request, 'login.html')
 
-def place_detail(request):
-    return render(
-        request,
-        'place.html/mountain.html/1.sompovmountain.html'
-    )
-def food_detail(request):
-  return render(request, 'foodnavbar.html')
-def service_detail(request):
-  return render(request, 'servicenavbar.html')
-def hotel_detail(request):
-  return render(request, 'hotelnavbar.html')
+# def place_detail(request):
+#     return render(
+#         request,
+#         'place.html/mountain.html/1.sompovmountain.html'
+#     )
+# def food_detail(request):
+#   return render(request, 'foodnavbar.html')
+# def service_detail(request):
+#   return render(request, 'servicenavbar.html')
+# def hotel_detail(request):
+#   return render(request, 'hotelnavbar.html')
 

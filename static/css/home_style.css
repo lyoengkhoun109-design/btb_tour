@@ -735,7 +735,7 @@ svg{
         margin: 20px auto;
         padding: 20px;
     }
-
+more-details
     #location,
     #Num_day,
     #guest {
@@ -1024,4 +1024,13 @@ svg{
     cursor: pointer;
 
     transition: all 0.3s ease;
+}
+#places_locate{
+    position: relative;
+}
+
+#places_locate i{
+    position: absolute;
+    right: 17px;
+    top: 18px;
 }

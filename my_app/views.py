@@ -56,5 +56,5 @@ def hotel(request):
             }
     return render(request,'hotelnavbar.html',context)
 
-def hotel_detail(request):
-  return render(request, 'hotelnavbar.html')
+# def hotel_detail(request):
+#   return render(request, 'hotelnavbar.html')

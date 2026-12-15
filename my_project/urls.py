@@ -23,24 +23,23 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.home),
-    path('my_app/', include('my_app.urls')),
-     # Place Detail Page
-    path('place/detail/', views.place_detail, name='place_detail'),
-    #food Detail page
-    path('food/detail/',views.food_detail,name='food_detail'),
-    #service Detail page
-    path('service/detail/',views.service_detail,name='service_detail'),
-    #hotel Detail page
-    path('hotel/detail/',views.hotel_detail,name='hotel_detail'),
-    
-    
+    path('', views.home),   
+    path('my_app/', include('my_app.urls')),    
     path('hotel/', views.hotel),
     path('battambang/', views.battambang),
     path('emergency/', views.emergency),
     path('language/', views.language),
     path('login/', views.login),
 
+
+    #  # Place Detail Page
+    # path('place/detail/', views.place_detail, name='place_detail'),
+    # #food Detail page
+    # path('food/detail/',views.food_detail,name='food_detail'),
+    # #service Detail page
+    # path('service/detail/',views.service_detail,name='service_detail'),
+    # #hotel Detail page
+    # path('hotel/detail/',views.hotel_detail,name='hotel_detail'),
 ]
 
 # for image in card
